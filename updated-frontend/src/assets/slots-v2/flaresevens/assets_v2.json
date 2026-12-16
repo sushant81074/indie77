@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "game": "flaresevens",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 3,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "gem": [
+        1,
+        0
+      ],
+      "hat": [
+        2,
+        0
+      ],
+      "lamp": [
+        0,
+        1
+      ],
+      "cart": [
+        1,
+        1
+      ],
+      "pick": [
+        2,
+        1
+      ],
+      "tnt": [
+        0,
+        2
+      ],
+      "C": [
+        1,
+        2
+      ],
+      "collector": [
+        2,
+        2
+      ]
+    }
+  }
+}

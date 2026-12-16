@@ -1,0 +1,27 @@
+<!doctype html>
+<!--
+  Virtual cricket stage preview (dev only, not in the build): the 3D stage on its
+  own, cycling through every kind of ball. Open on the dev server:
+    /scripts/vcricket-preview.html            loops all outcomes
+    ?o=6 | 4 | 1 | 2 | 3 | dot | wd | nb | b2 | BOWLED | CAUGHT | LBW | STUMPED | RUN_OUT
+    &t=<seconds from the run-up>              freeze on one frame (ball reaches the bat at 4)
+    &low=1                                    the low-power path (no shadows, lower pixel ratio)
+  window.__vc.at(seconds) moves the frozen clock from the console.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>V-Cricket stage preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #05070c; color: #fff; font: 12px system-ui, sans-serif; }
+      #wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 100vh; }
+      canvas { width: 100%; height: 100%; display: block; }
+      #hud { position: absolute; left: 8px; top: 8px; background: #0009; padding: 4px 8px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap"><canvas id="c"></canvas><div id="hud"></div></div>
+    <script type="module" src="/scripts/vcricket-preview.jsx"></script>
+  </body>
+</html>

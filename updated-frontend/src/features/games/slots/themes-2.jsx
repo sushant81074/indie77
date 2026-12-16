@@ -1,0 +1,442 @@
+// The 22 machines of 7 Dec 2026 (second batch): our own games in the style of the Evoplay demos the
+// user linked, each with its own backdrop and help. The maths comes from the server.
+import { NoirScene } from "./noir-scenes";
+
+const GOLD_FRAME = "linear-gradient(135deg,#7a5410,#f6dc8c 25%,#a87520 50%,#fbe7a1 75%,#6b4a10)";
+const SILVER_FRAME = "linear-gradient(135deg,#5b6b80,#f1f6fb 25%,#8fa3ba 50%,#ffffff 75%,#46566b)";
+const HOLD = "The coins lock and you get three respins; every new coin locks too and gives the three respins back. When they run out, every coin is paid.";
+const BUY_HOLD = "Buy starts Hold & Win at once for the price shown; that spin pays the feature alone.";
+const BUY_FREE = "Buy starts the free spins at once for the price shown; that spin pays the feature alone.";
+const JACKPOTS = (cells) => `Some coins are jackpots: Mini, Minor and Major pay the amounts shown above the reels. Fill all ${cells} cells for the Grand on top.`;
+
+const look = (bg, sky, kind, edge, accent, line, extra = {}) => ({
+  font: "lilita",
+  finish: "gold",
+  frame: GOLD_FRAME,
+  bg,
+  scene: <NoirScene kind={kind} sky={sky} light={extra.light ?? accent} />,
+  reel: `linear-gradient(180deg,${sky[2]} 0%,${sky[0]} 50%,${sky[2]} 100%)`,
+  edge,
+  accent,
+  line,
+  titleGlow: `drop-shadow(0 0 14px ${edge}cc)`,
+});
+
+export const SLOT_THEMES_2 = {
+  boltcastle: {
+    title: "Boltworks Castle",
+    ...look("radial-gradient(120% 90% at 50% 0%, #3b1d5e 0%, #1a0b2e 50%, #07030f 100%)", ["#1a0b2e", "#3b1d5e", "#07030f"], "castle", "#f97316", "#a3e635", "#fed7aa", { light: "#a3e635" }),
+    cell: 124,
+    chrome: 530,
+    collector: { name: "Shock jar", note: "Shock jars pay every coin again" },
+    boosters: [
+      { key: "shock", name: "Shock pumpkin", color: "#a3e635", note: "gatherers" },
+      { key: "trick", name: "Trick pumpkin", color: "#f472b6", note: "x2" },
+      { key: "treat", name: "Treat pumpkin", color: "#60a5fa", note: "4 respins" },
+    ],
+    intro: [
+      { id: "W", title: "Jack-o'-lantern", note: "Wild on reels 2 to 4" },
+      { id: "C", title: "Hold & Win", note: "6+ pumpkin coins, jackpots up to the Grand", tag: "major" },
+      { id: "collector", title: "Shock jar", note: "With the Shock pumpkin lit, it pays every coin again" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The jack-o'-lantern (reels 2 to 4) stands in for every symbol but the pumpkin coin.",
+      `Six or more pumpkin coins start Hold & Win. ${HOLD}`,
+      "One, two or all three pumpkins light for the feature. Shock lets shock jars land: each pays the total of every coin again. Trick doubles the whole feature. Treat gives four respins instead of three.",
+      JACKPOTS("fifteen"),
+      BUY_HOLD,
+    ],
+  },
+  flaresevens: {
+    title: "Flare Sevens",
+    ...look("radial-gradient(120% 90% at 50% 0%, #b91c1c 0%, #5b0a0a 50%, #1a0303 100%)", ["#5b0a0a", "#b91c1c", "#1a0303"], "furnace", "#fb923c", "#fde047", "#fed7aa"),
+    cell: 150,
+    chrome: 480,
+    collector: { name: "Fire chest", note: "Fire chests pay every coin again" },
+    intro: [
+      { id: "C", title: "Hold & Win", note: "A flare coin on every reel starts it", tag: "major" },
+      { id: "collector", title: "Fire chest", note: "Pays every coin on the screen again" },
+      { id: "gem", title: "Burning seven", note: "Three on a line pay the top prize" },
+    ],
+    rules: [
+      "Three reels, five lines: the three rows and both diagonals. Three of a kind on a line pays the prize shown, as a multiple of your whole bet. The wild stands in for every fruit.",
+      `A flare coin on every reel starts Hold & Win on all nine cells. ${HOLD}`,
+      "In the feature a fire chest may land instead of a coin. When the respins end, every chest pays the total of all the coins again.",
+      JACKPOTS("nine"),
+    ],
+  },
+  cloverpyre: {
+    title: "Clover Pyre",
+    ...look("radial-gradient(120% 90% at 50% 0%, #6b21a8 0%, #2e0a4d 50%, #0f0318 100%)", ["#2e0a4d", "#6b21a8", "#0f0318"], "grove", "#f97316", "#4ade80", "#fde68a", { light: "#f97316" }),
+    cell: 124,
+    chrome: 530,
+    collector: { name: "Violet gatherer", note: "Gatherers pay every coin again" },
+    boosters: [
+      { key: "violet", name: "Violet tree", color: "#c084fc", note: "gatherers" },
+      { key: "ruby", name: "Ruby tree", color: "#fb7185", note: "x2" },
+      { key: "emerald", name: "Emerald tree", color: "#4ade80", note: "4 respins" },
+    ],
+    intro: [
+      { id: "C", title: "Hold & Win", note: "6+ clover coins, jackpots up to the Grand", tag: "major" },
+      { id: "W", title: "Wild", note: "Stands in on reels 2 to 4" },
+      { id: "collector", title: "Violet gatherer", note: "With the Violet tree lit, it pays every coin again" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The wild (reels 2 to 4) stands in for every symbol but the clover coin.",
+      `Six or more clover coins start Hold & Win. ${HOLD}`,
+      "One, two or all three trees catch fire for the feature. Violet lets gatherers land: each pays the total of every coin again. Ruby doubles the whole feature. Emerald gives four respins instead of three.",
+      JACKPOTS("fifteen"),
+      BUY_HOLD,
+    ],
+  },
+  crimsoncourt: {
+    title: "Crimson Court",
+    ...look("radial-gradient(120% 90% at 50% 0%, #7f1d1d 0%, #3b0707 50%, #120202 100%)", ["#3b0707", "#7f1d1d", "#120202"], "throne", "#ef4444", "#fbbf24", "#fecaca"),
+    font: "cinzel",
+    cell: 104,
+    chrome: 440,
+    freeNote: "stacked crowns",
+    intro: [
+      { id: "W", title: "Crimson crown", note: "Wild, in stacks on the middle reels" },
+      { id: "S", title: "Free spins", note: "3 or more royal seals, far more crowns" },
+    ],
+    rules: [
+      "Five reels of four rows, twenty lines read from the left: three, four or five in a row on a line pay. The crimson crown is wild, lands in stacks on reels 2 to 4 and stands in for every symbol but the royal seal.",
+      "Three or more royal seals anywhere award free spins on reels with far more crown stacks. Free spins award nothing further.",
+      BUY_FREE,
+    ],
+  },
+  rubythrone: {
+    title: "Ruby Throne",
+    ...look("radial-gradient(120% 90% at 50% 0%, #9f1239 0%, #4c0519 50%, #14020a 100%)", ["#4c0519", "#9f1239", "#14020a"], "treasury", "#fb7185", "#fde68a", "#ffe4e6", { light: "#fda4af" }),
+    font: "cinzel",
+    wheelName: "Ruby wheel",
+    cell: 124,
+    intro: [
+      { id: "W", title: "Wild", note: "Doubles the win it completes" },
+      { id: "S", title: "Ruby wheel", note: "3 or more ruby orbs spin it" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The wild (reels 2 to 4) stands in for every jewel and doubles the win it completes.",
+      "Three or more ruby orbs anywhere spin the ruby wheel for a prize; four orbs double it and five pay it four times.",
+    ],
+  },
+  dragongate: {
+    title: "Dragon Gate",
+    ...look("radial-gradient(120% 90% at 50% 0%, #dc2626 0%, #7f1d1d 45%, #2a0505 100%)", ["#7f1d1d", "#dc2626", "#2a0505"], "gate", "#fbbf24", "#fde047", "#fef3c7", { light: "#fde68a" }),
+    font: "cinzel",
+    wheelName: "Fortune wheel",
+    cell: 150,
+    chrome: 470,
+    intro: [
+      { id: "W", title: "Jade dragon", note: "Wild, and three pay the top prize" },
+      { id: "crk", title: "Respin", note: "Two full reels give the third another spin" },
+      { id: "cash", title: "Fortune wheel", note: "A full screen of one symbol spins it" },
+    ],
+    rules: [
+      "Three reels, five lines: the three rows and both diagonals. Three of a kind on a line pays the prize shown, as a multiple of your whole bet. The dragon is wild: it stands in for every symbol, and three dragons pay the top prize.",
+      "Symbols land in stacks. When two reels are full of one symbol (dragons count as any) and no line wins, the third reel spins once more for a second chance.",
+      "A whole screen of one symbol spins the fortune wheel: a prize, or the Mini, Major or Grand shown above the reels, on top of the line wins.",
+    ],
+  },
+  frostfiresevens: {
+    title: "Frostfire Sevens",
+    ...look("radial-gradient(120% 90% at 50% 0%, #1e3a8a 0%, #0c1a45 50%, #030714 100%)", ["#0c1a45", "#1e3a8a", "#030714"], "frost", "#38bdf8", "#f97316", "#e0f2fe", { light: "#7dd3fc" }),
+    cell: 124,
+    chrome: 480,
+    freeNote: "every win x3",
+    intro: [
+      { id: "S", title: "Free spins", note: "3 or more snow stars, every win x3" },
+      { id: "C", title: "Hold & Win", note: "6+ frost coins, jackpots up to the Grand", tag: "major" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The wild (reels 2 to 4) stands in for every symbol but the snow star and the frost coin.",
+      "Three or more snow stars anywhere award free spins in which every win pays three times.",
+      `Six or more frost coins start Hold & Win. ${HOLD}`,
+      JACKPOTS("fifteen"),
+    ],
+  },
+  bamboobank: {
+    title: "Bamboo Bank",
+    ...look("radial-gradient(120% 90% at 50% 0%, #15803d 0%, #064e2b 50%, #02160c 100%)", ["#064e2b", "#15803d", "#02160c"], "bamboo", "#fbbf24", "#86efac", "#fef3c7"),
+    cell: 124,
+    chrome: 500,
+    collector: { name: "Panda banker", note: "Pandas pay every coin again" },
+    intro: [
+      { id: "C", title: "Hold & Win", note: "6+ gold coins, jackpots up to the Grand", tag: "major" },
+      { id: "collector", title: "Panda banker", note: "Collects every coin again at the end" },
+    ],
+    rules: [
+      "Five reels, five lines read from the left: three, four or five in a row on a line pay. The wild stands in for every symbol but the gold coin.",
+      `Six or more gold coins start Hold & Win. ${HOLD}`,
+      "In the feature the panda banker may land instead of a coin. When the respins end, every panda pays the total of all the coins again.",
+      JACKPOTS("fifteen"),
+      BUY_HOLD,
+    ],
+  },
+  beckoningcats: {
+    title: "Beckoning Cats",
+    ...look("radial-gradient(120% 90% at 50% 0%, #be185d 0%, #5b0f3a 50%, #16040f 100%)", ["#5b0f3a", "#be185d", "#16040f"], "sakura", "#f472b6", "#fbbf24", "#fde68a", { light: "#fbcfe8" }),
+    cell: 124,
+    chrome: 530,
+    modes: {
+      rose: { color: "#f9a8d4", note: "richer coins" },
+      gold: { color: "#fbbf24", note: "+2 coins" },
+      onyx: { color: "#a5b4fc", note: "4 respins" },
+    },
+    intro: [
+      { id: "C", title: "Hold & Win", note: "6+ lucky coins, jackpots up to the Grand", tag: "major" },
+      { id: "W", title: "Three cats", note: "Sakura, Gold or Onyx waves for the feature" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The wild (reels 2 to 4) stands in for every symbol but the lucky coin.",
+      `Six or more lucky coins start Hold & Win. ${HOLD}`,
+      "One beckoning cat waves for the feature. Sakura makes every coin worth more, Gold adds two coins before the first respin, and Onyx gives four respins instead of three.",
+      JACKPOTS("fifteen"),
+      BUY_HOLD,
+    ],
+  },
+  duskwolf: {
+    title: "Dusk Wolf",
+    ...look("radial-gradient(120% 90% at 50% 0%, #c2410c 0%, #5b1a0a 50%, #170603 100%)", ["#5b1a0a", "#c2410c", "#170603"], "mesa", "#f59e0b", "#fde68a", "#fed7aa", { light: "#fef3c7" }),
+    font: "cinzel",
+    cell: 96,
+    chrome: 500,
+    freeNote: "extra wilds, wild wins x2",
+    intro: [
+      { id: "S", title: "Free spins", note: "3, 4 or 5 moon drums: 8, 10 or 12 spins" },
+      { id: "C", title: "Hold & Win", note: "7+ moon coins, four jackpots", tag: "major" },
+      { id: "W", title: "Howling wolf", note: "A win it completes in free spins pays double" },
+    ],
+    rules: [
+      "Five reels of five rows, twenty-five lines read from the left: three, four or five in a row on a line pay. The howling wolf lands on reels 2 to 4 and stands in for every symbol but the moon drum and the moon coin.",
+      "Three, four or five moon drums anywhere award 8, 10 or 12 free spins on reels with extra wilds, where a win a wild completes pays double. Free spins award nothing further.",
+      `Seven or more moon coins start Hold & Win on all twenty-five cells. ${HOLD}`,
+      JACKPOTS("twenty-five"),
+      BUY_HOLD,
+    ],
+  },
+  tripleblaze: {
+    title: "Triple Blaze",
+    ...look("radial-gradient(120% 90% at 50% 0%, #ea580c 0%, #7c1d06 50%, #1c0702 100%)", ["#7c1d06", "#ea580c", "#1c0702"], "furnace", "#fbbf24", "#fde047", "#fef3c7"),
+    cell: 150,
+    modes: {
+      blue: { color: "#60a5fa", note: "4 respins" },
+      orange: { color: "#fb923c", note: "richer coins" },
+      white: { color: "#f8fafc", note: "x2 or x3" },
+    },
+    intro: [
+      { id: "C", title: "Hold & Win", note: "3+ blaze coins, nine for the Grand", tag: "major" },
+      { id: "drag", title: "Three burners", note: "Blue, Orange or White fires the feature" },
+    ],
+    rules: [
+      "Three reels, five lines: the three rows and both diagonals. Three of a kind on a line pays the prize shown, as a multiple of your whole bet. The wild stands in for every symbol but the blaze coin.",
+      `Three or more blaze coins start Hold & Win. ${HOLD}`,
+      "One burner lights for the feature. Blue gives four respins instead of three, Orange makes every coin worth one bet more, and White multiplies the whole feature by 2 or 3.",
+      "A full screen of nine coins adds the grand prize.",
+    ],
+  },
+  sparklersky: {
+    title: "Sparkler Sky",
+    ...look("radial-gradient(120% 90% at 50% 0%, #1d4ed8 0%, #0b1a4f 50%, #030616 100%)", ["#0b1a4f", "#1d4ed8", "#030616"], "fireworks", "#ef4444", "#f8fafc", "#dbeafe", { light: "#fca5a5" }),
+    cell: 124,
+    chrome: 530,
+    boosters: [
+      { key: "blue", name: "Blue mortar", color: "#60a5fa", note: "richer coins" },
+      { key: "red", name: "Red mortar", color: "#f87171", note: "+3 coins" },
+      { key: "white", name: "White mortar", color: "#f8fafc", note: "4 respins" },
+    ],
+    intro: [
+      { id: "C", title: "Hold & Win", note: "6+ star coins, jackpots up to the Grand", tag: "major" },
+      { id: "drum", title: "Three mortars", note: "One, two or all three fire for the feature" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The torch (reels 2 to 4) is wild and stands in for every symbol but the star coin.",
+      `Six or more star coins start Hold & Win. ${HOLD}`,
+      "One, two or all three mortars fire for the feature. Blue makes every coin worth one bet more, Red lands three extra coins before the first respin, and White gives four respins instead of three.",
+      JACKPOTS("fifteen"),
+      BUY_HOLD,
+    ],
+  },
+  prosperityspiral: {
+    title: "Prosperity Spiral",
+    ...look("radial-gradient(120% 90% at 50% 0%, #b45309 0%, #5b1a0a 50%, #1a0703 100%)", ["#5b1a0a", "#b45309", "#1a0703"], "temple", "#fbbf24", "#f87171", "#fef3c7", { light: "#fde68a" }),
+    font: "cinzel",
+    cell: 86,
+    chrome: 440,
+    freeNote: "more spiral discs",
+    intro: [
+      { id: "M", title: "Spiral discs", note: "Every disc turns into the same symbol" },
+      { id: "S", title: "Free spins", note: "3 or more blessing scrolls" },
+    ],
+    rules: [
+      "Five reels of five rows, twenty-five lines read from the left: three, four or five in a row on a line pay. The golden gourd (reels 2 to 4) is wild.",
+      "Every spiral disc on the screen turns into the same symbol before the lines are read.",
+      "Three or more blessing scrolls anywhere award free spins on reels with many more discs. Free spins award nothing further.",
+      BUY_FREE,
+    ],
+  },
+  thunderclap: {
+    title: "Thunderclap Sevens",
+    ...look("radial-gradient(120% 90% at 50% 0%, #4338ca 0%, #1e1b4b 50%, #07061a 100%)", ["#1e1b4b", "#4338ca", "#07061a"], "storm", "#a78bfa", "#fde047", "#e0e7ff", { light: "#c4b5fd" }),
+    wheelName: "Thunder wheel",
+    cell: 124,
+    chrome: 430,
+    freeNote: "every win x2",
+    intro: [
+      { id: "W", title: "Thunder wheel", note: "May strike any spin: x2, x3, x5 or x12" },
+      { id: "S", title: "Free spins", note: "3 or more storm bolts, every win x2" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The wild (reels 2 to 4) stands in for every symbol but the storm bolt.",
+      "On any spin the thunder wheel may strike: it multiplies the spin's line wins by 2, 3, 5 or 12.",
+      "Three or more storm bolts anywhere award free spins in which every win pays double (the wheel rests). Free spins award nothing further.",
+      BUY_FREE,
+    ],
+  },
+  safecracker: {
+    title: "Safecracker Gulch",
+    ...look("radial-gradient(120% 90% at 50% 0%, #d97706 0%, #78350f 50%, #1f0d03 100%)", ["#78350f", "#d97706", "#1f0d03"], "desert", "#f59e0b", "#fde68a", "#fef3c7", { light: "#fef9c3" }),
+    font: "cinzel",
+    finish: "silver",
+    frame: SILVER_FRAME,
+    collector: { name: "Blown safe", note: "Blown safes pay every bag again" },
+    cell: 104,
+    chrome: 470,
+    intro: [
+      { id: "W", title: "Masked bandit", note: "Lands four high on reels 2 to 4" },
+      { id: "C", title: "Hold & Win", note: "6+ loot bags, jackpots up to the Grand", tag: "major" },
+      { id: "collector", title: "Blown safe", note: "Pays every loot bag again at the end" },
+    ],
+    rules: [
+      "Five reels of four rows, twenty lines read from the left: three, four or five in a row on a line pay. The masked bandit is wild on reels 2 to 4, lands in stacks of four and stands in for every symbol but the loot bag.",
+      `Six or more loot bags start Hold & Win on all twenty cells. ${HOLD}`,
+      "In the feature a blown safe may land instead of a bag. When the respins end, every safe pays the total of all the bags again.",
+      JACKPOTS("twenty"),
+      BUY_HOLD,
+    ],
+  },
+  carnivalheat: {
+    title: "Carnival Heat",
+    ...look("radial-gradient(120% 90% at 50% 0%, #c026d3 0%, #4a044e 50%, #12021a 100%)", ["#4a044e", "#c026d3", "#12021a"], "samba", "#facc15", "#22d3ee", "#fef9c3", { light: "#f0abfc" }),
+    wheelName: "Samba drum",
+    cell: 124,
+    chrome: 430,
+    freeNote: "every win x2",
+    intro: [
+      { id: "W", title: "Feather mask", note: "Wild on reels 2 to 4" },
+      { id: "M", title: "Parade floats", note: "Every float opens on the same symbol" },
+      { id: "S", title: "Free spins", note: "3 or more surdo drums: 8 spins, every win x2" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The feather mask is wild on reels 2 to 4 and stands in for every symbol but the surdo drum.",
+      "Every parade float on the screen opens on the same symbol before the lines are read.",
+      "The samba drum beside the reels multiplies the spin's line wins by 1, 2, 3 or 5.",
+      "Three or more surdo drums anywhere award 8 free spins, every win paying x2 (the drum rests). Free spins award nothing further.",
+      BUY_FREE,
+    ],
+  },
+  overloadcircuit: {
+    title: "Overload Circuit",
+    ...look("radial-gradient(120% 90% at 50% 0%, #0e7490 0%, #083344 50%, #020c12 100%)", ["#083344", "#0e7490", "#020c12"], "circuit", "#22d3ee", "#a3e635", "#cffafe"),
+    cell: 104,
+    chrome: 470,
+    freeNote: "extra wilds, wild wins x2",
+    intro: [
+      { id: "S", title: "Free spins", note: "3, 4 or 5 surge bolts: 8, 10 or 12 spins" },
+      { id: "C", title: "Hold & Win", note: "5+ charged coins, jackpots up to the Grand", tag: "major" },
+    ],
+    rules: [
+      "Five reels of four rows, twenty lines read from the left: three, four or five in a row on a line pay. The wild lands on reels 2 to 4 and stands in for every symbol but the surge bolt and the charged coin.",
+      "Three, four or five surge bolts anywhere award 8, 10 or 12 free spins on reels charged with extra wilds, where a win a wild completes pays double. Free spins award nothing further.",
+      `Five or more charged coins start Hold & Win on all twenty cells. ${HOLD}`,
+      JACKPOTS("twenty"),
+      BUY_HOLD,
+    ],
+  },
+  hexhat: {
+    title: "Hex & Hat",
+    ...look("radial-gradient(120% 90% at 50% 0%, #6d28d9 0%, #2e1065 50%, #0b0418 100%)", ["#2e1065", "#6d28d9", "#0b0418"], "tower", "#a78bfa", "#4ade80", "#ede9fe", { light: "#c4b5fd" }),
+    font: "cinzel",
+    cell: 124,
+    chrome: 430,
+    freeNote: "every win x2",
+    intro: [
+      { id: "W", title: "Magic hat", note: "Wild on the middle reels" },
+      { id: "S", title: "Free spins", note: "3 or more crystal balls, every win x2" },
+    ],
+    rules: [
+      "Five reels, ten lines read from the left: three, four or five in a row on a line pay. The magic hat (reels 2 to 4) is wild and stands in for every symbol but the crystal ball.",
+      "Three or more crystal balls anywhere award free spins in which every win pays double. Free spins award nothing further.",
+      BUY_FREE,
+    ],
+  },
+  jadeelders: {
+    title: "Jade Elders",
+    ...look("radial-gradient(120% 90% at 50% 0%, #047857 0%, #064e3b 50%, #021710 100%)", ["#064e3b", "#047857", "#021710"], "monastery", "#34d399", "#fbbf24", "#d1fae5", { light: "#fef3c7" }),
+    font: "cinzel",
+    cell: 104,
+    chrome: 470,
+    freeNote: "stacked staffs, every win x2",
+    intro: [
+      { id: "S", title: "Free spins", note: "3 or more temple bells: 10 spins, every win x2" },
+      { id: "W", title: "Jade staff", note: "Wild, and four high in free spins" },
+    ],
+    rules: [
+      "Five reels of four rows, twenty lines read from the left: three, four or five in a row on a line pay. The jade staff is wild on reels 2 to 4 and stands in for every symbol but the temple bell.",
+      "Three or more temple bells anywhere award 10 free spins with stacked staffs, every win paying x2. Free spins award nothing further.",
+      BUY_FREE,
+    ],
+  },
+  northstar: {
+    title: "North Star Night",
+    ...look("radial-gradient(120% 90% at 50% 0%, #1e40af 0%, #0b1f4f 50%, #030817 100%)", ["#0b1f4f", "#1e40af", "#030817"], "snowtown", "#fbbf24", "#f87171", "#e0f2fe", { light: "#fef3c7" }),
+    cell: 104,
+    chrome: 440,
+    intro: [
+      { id: "S", title: "North star", note: "3, 4 or 5 anywhere pay 5, 20 or 100 times the bet" },
+      { id: "s7", title: "Stacks", note: "Every symbol lands in stacks" },
+    ],
+    rules: [
+      "Five reels of four rows, twenty lines read from the left: three, four or five in a row on a line pay. The symbols land in stacks.",
+      "Three, four or five north stars anywhere pay on their own: 5, 20 or 100 times the bet.",
+    ],
+  },
+  charmcauldron: {
+    title: "Charm Cauldron",
+    ...look("radial-gradient(120% 90% at 50% 0%, #15803d 0%, #14532d 50%, #04140a 100%)", ["#14532d", "#15803d", "#04140a"], "meadow", "#fbbf24", "#a3e635", "#fef9c3"),
+    cell: 96,
+    chrome: 470,
+    intro: [
+      { id: "C", title: "Hold & Win", note: "A luck coin on every reel starts it", tag: "major" },
+      { id: "W", title: "Wild cauldron", note: "Stands in for every charm" },
+    ],
+    rules: [
+      "Three reels of five rows, fifteen lines: three of a kind on a line pays the prize shown, as a multiple of your whole bet. The cauldron is wild and stands in for every charm.",
+      `A luck coin on every reel starts Hold & Win on all fifteen cells. ${HOLD}`,
+      JACKPOTS("fifteen"),
+    ],
+  },
+  ironvow: {
+    title: "Iron Vow",
+    ...look("radial-gradient(120% 90% at 50% 0%, #57534e 0%, #292524 50%, #0c0a09 100%)", ["#292524", "#57534e", "#0c0a09"], "battlefield", "#dc2626", "#e7e5e4", "#fecaca", { light: "#fca5a5" }),
+    font: "cinzel",
+    finish: "silver",
+    frame: SILVER_FRAME,
+    cell: 104,
+    chrome: 500,
+    freeNote: "extra banners, banner wins x2",
+    intro: [
+      { id: "W", title: "Torn banner", note: "Wild; x2 in free spins" },
+      { id: "S", title: "Free spins", note: "3, 4 or 5 war horns: 8, 10 or 12 spins" },
+      { id: "C", title: "Hold & Win", note: "6+ shield coins, jackpots up to the Grand", tag: "major" },
+    ],
+    rules: [
+      "Five reels of four rows, twenty lines read from the left: three, four or five in a row on a line pay. The torn banner is wild on reels 2 to 4 and stands in for every symbol but the war horn and the shield coin.",
+      "Three, four or five war horns anywhere award 8, 10 or 12 free spins on reels with extra banners, where a win a banner completes pays double. Free spins award nothing further.",
+      `Six or more shield coins start Hold & Win on all twenty cells. ${HOLD}`,
+      JACKPOTS("twenty"),
+      BUY_HOLD,
+    ],
+  },
+};

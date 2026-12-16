@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "game": "hollowmanor",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 4,
+    "rows": 3,
+    "frames": {
+      "H1": [
+        0,
+        0
+      ],
+      "H2": [
+        1,
+        0
+      ],
+      "H3": [
+        2,
+        0
+      ],
+      "H4": [
+        3,
+        0
+      ],
+      "L1": [
+        0,
+        1
+      ],
+      "L2": [
+        1,
+        1
+      ],
+      "L3": [
+        2,
+        1
+      ],
+      "L4": [
+        3,
+        1
+      ],
+      "W": [
+        0,
+        2
+      ],
+      "S": [
+        1,
+        2
+      ],
+      "M": [
+        2,
+        2
+      ]
+    }
+  },
+  "note": "Our own art is in symbols.webp (rendered from noir-symbols.jsx). Files named below replace it piece by piece (SLOT-ART-MANIFEST.md).",
+  "textures": {
+    "sym_H1": "sym_high_1.webp",
+    "sym_H2": "sym_high_2.webp",
+    "sym_H3": "sym_high_3.webp",
+    "sym_H4": "sym_high_4.webp",
+    "sym_L1": "sym_low_1.webp",
+    "sym_L2": "sym_low_2.webp",
+    "sym_L3": "sym_low_3.webp",
+    "sym_L4": "sym_low_4.webp",
+    "sym_W": "sym_wild.webp",
+    "sym_M": "sym_mystery.webp",
+    "sym_S": "sym_scatter.webp",
+    "bg_loading": "bg_loading.webp",
+    "bg_loading_portrait": "bg_loading_portrait.webp",
+    "bg_main": "bg_main.webp",
+    "bg_main_portrait": "bg_main_portrait.webp",
+    "bg_bonus": "bg_bonus.webp",
+    "bg_bonus_portrait": "bg_bonus_portrait.webp",
+    "logo": "logo.webp",
+    "reel_frame": "reel_frame.webp",
+    "reel_bg": "reel_bg.webp",
+    "hud_panel": "hud_panel.webp",
+    "btn_spin": "btn_spin.webp",
+    "btn_play": "btn_play.webp",
+    "btn_auto": "btn_auto.webp",
+    "btn_turbo": "btn_turbo.webp",
+    "btn_bet_minus": "btn_bet_minus.webp",
+    "btn_bet_plus": "btn_bet_plus.webp",
+    "btn_buy": "btn_buy.webp",
+    "btn_info": "btn_info.webp",
+    "btn_sound": "btn_sound.webp",
+    "win_big": "win_big.webp",
+    "win_mega": "win_mega.webp",
+    "win_epic": "win_epic.webp",
+    "fx_coin": "fx_coin.webp",
+    "fx_spark": "fx_spark.webp",
+    "loader_bar_frame": "loader_bar_frame.webp",
+    "loader_bar_fill": "loader_bar_fill.webp"
+  }
+}

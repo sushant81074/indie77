@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "game": "boltcastle",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 3,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "dia": [
+        1,
+        0
+      ],
+      "bl": [
+        2,
+        0
+      ],
+      "ml": [
+        0,
+        1
+      ],
+      "gr": [
+        1,
+        1
+      ],
+      "lm": [
+        2,
+        1
+      ],
+      "ch": [
+        0,
+        2
+      ],
+      "C": [
+        1,
+        2
+      ],
+      "collector": [
+        2,
+        2
+      ]
+    }
+  }
+}

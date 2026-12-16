@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "game": "jadeelders",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 4,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "S": [
+        1,
+        0
+      ],
+      "ankh": [
+        2,
+        0
+      ],
+      "eye": [
+        3,
+        0
+      ],
+      "scarab": [
+        0,
+        1
+      ],
+      "jar": [
+        1,
+        1
+      ],
+      "sp": [
+        2,
+        1
+      ],
+      "ht": [
+        3,
+        1
+      ],
+      "dm": [
+        0,
+        2
+      ],
+      "cl": [
+        1,
+        2
+      ]
+    }
+  }
+}

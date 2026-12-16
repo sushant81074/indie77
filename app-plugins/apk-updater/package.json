@@ -1,0 +1,10 @@
+{
+  "name": "apk-updater",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Installs a newer APK of this app from inside the app: downloads it, checks its SHA-256 and hands it to Android's package installer (one 'Update' tap, no browser).",
+  "main": "index.js",
+  "files": ["android/src/main/", "android/build.gradle", "index.js"],
+  "capacitor": { "android": { "src": "android" } },
+  "peerDependencies": { "@capacitor/core": "^7.0.0" }
+}

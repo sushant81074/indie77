@@ -1,0 +1,27 @@
+<!doctype html>
+<!--
+  Lobby tiles (666 x 900) for the slot machines, Nova Plinko and Market
+  Rush, and the Slots category icon (256 x 256, transparent), drawn with the
+  games' own symbols. scripts/render-slot-tiles.sh screenshots them into
+  src/assets/lobby/covers/<game>.webp and src/assets/lobby/categories/slots.png.
+  Open by hand: http://localhost:5173/scripts/slot-tiles.html?game=neonsevens
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Slot tile</title>
+    <link rel="stylesheet" href="/src/fonts.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/scripts/slot-tiles.jsx"></script>
+  </body>
+</html>

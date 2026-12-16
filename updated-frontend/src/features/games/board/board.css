@@ -1,0 +1,311 @@
+/* Multiplayer Snakes & Ladders: the table felt, the die and the little animations. */
+.sl-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(circle at 20% 110%, rgba(250, 204, 21, 0.18), transparent 45%),
+    linear-gradient(180deg, #0e7a4a 0%, #08603a 55%, #053d26 100%);
+}
+.sl-die {
+  background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
+  box-shadow:
+    inset 0 -6px 0 rgba(15, 23, 42, 0.18),
+    inset 0 3px 0 rgba(255, 255, 255, 0.9),
+    0 8px 16px -4px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s ease;
+}
+.sl-die:enabled {
+  cursor: pointer;
+}
+.sl-die:enabled:active {
+  transform: scale(0.94);
+}
+.sl-die-ready {
+  animation: sl-ready 1.1s ease-in-out infinite;
+}
+.sl-die-roll {
+  animation: sl-tumble 0.65s ease-out;
+}
+@keyframes sl-ready {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 -6px 0 rgba(15, 23, 42, 0.18),
+      inset 0 3px 0 rgba(255, 255, 255, 0.9),
+      0 0 0 0 rgba(253, 224, 71, 0.85);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow:
+      inset 0 -6px 0 rgba(15, 23, 42, 0.18),
+      inset 0 3px 0 rgba(255, 255, 255, 0.9),
+      0 0 0 10px rgba(253, 224, 71, 0);
+    transform: translateY(-4px);
+  }
+}
+@keyframes sl-tumble {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-200deg) scale(1.12) translateY(-10px);
+  }
+  65% {
+    transform: rotate(-330deg) scale(0.96);
+  }
+  100% {
+    transform: rotate(-360deg) scale(1);
+  }
+}
+.sl-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sl-ring 1.2s ease-out infinite;
+}
+@keyframes sl-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.sl-banner {
+  animation: sl-banner 1.7s ease forwards;
+}
+@keyframes sl-banner {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(10px);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  20% {
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.sl-pop {
+  animation: sl-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes sl-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.sl-seat-wait {
+  animation: sl-wait 1.4s ease-in-out infinite;
+}
+@keyframes sl-wait {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* The lobby banner's corner art: a die and a ladder. */
+.sl-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-16 100 100)'%3E%3Cpath d='M70 20v170M120 20v170' stroke='%2378350f' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M70 20v170M120 20v170' stroke='%23d97706' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M70 50h50M70 85h50M70 120h50M70 155h50' stroke='%23b45309' stroke-width='9'/%3E%3C/g%3E%3Crect x='96' y='96' width='84' height='84' rx='18' fill='%23fff' stroke='%23cbd5e1' stroke-width='4' transform='rotate(14 138 138)'/%3E%3Cg fill='%230f172a' transform='rotate(14 138 138)'%3E%3Ccircle cx='118' cy='116' r='8'/%3E%3Ccircle cx='138' cy='138' r='8'/%3E%3Ccircle cx='158' cy='160' r='8'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+/* Ludo's table: a deep blue felt, and the lobby banner's corner art (a little board and a die). */
+.lu-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 60%),
+    radial-gradient(circle at 80% 110%, rgba(250, 204, 21, 0.16), transparent 45%),
+    linear-gradient(180deg, #3b3fb8 0%, #2b2d8f 55%, #1b1b5e 100%);
+}
+.lu-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-12 100 100)'%3E%3Crect x='20' y='20' width='130' height='130' rx='14' fill='%23fffdf5' stroke='%23312e81' stroke-width='5'/%3E%3Crect x='24' y='24' width='52' height='52' rx='10' fill='%23ef4444'/%3E%3Crect x='94' y='24' width='52' height='52' rx='10' fill='%2322c55e'/%3E%3Crect x='94' y='94' width='52' height='52' rx='10' fill='%23facc15'/%3E%3Crect x='24' y='94' width='52' height='52' rx='10' fill='%233b82f6'/%3E%3Cpath d='M76 76h18v18H76z' fill='%23f59e0b'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23fff'/%3E%3Ccircle cx='120' cy='120' r='12' fill='%23fff'/%3E%3C/g%3E%3Crect x='112' y='112' width='70' height='70' rx='15' fill='%23fff' stroke='%23cbd5e1' stroke-width='4' transform='rotate(16 147 147)'/%3E%3Cg fill='%230f172a' transform='rotate(16 147 147)'%3E%3Ccircle cx='130' cy='130' r='7'/%3E%3Ccircle cx='164' cy='130' r='7'/%3E%3Ccircle cx='147' cy='147' r='7'/%3E%3Ccircle cx='130' cy='164' r='7'/%3E%3Ccircle cx='164' cy='164' r='7'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Rummy: a wine-red table, teal card backs, a glow on the pile you can draw from. */
+.ru-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(circle at 15% 110%, rgba(250, 204, 21, 0.16), transparent 45%),
+    linear-gradient(180deg, #8c1a3c 0%, #6b0f2b 55%, #3f0818 100%);
+}
+.ru-back {
+  background:
+    repeating-linear-gradient(45deg, rgba(253, 230, 138, 0.2) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(-45deg, rgba(253, 230, 138, 0.2) 0 2px, transparent 2px 8px),
+    linear-gradient(160deg, #0f8a80, #11524d);
+}
+.ru-fresh {
+  box-shadow:
+    0 0 0 2px #fde047,
+    0 0 14px rgba(253, 224, 71, 0.7);
+}
+.ru-glow {
+  animation: ru-glow 1.1s ease-in-out infinite;
+}
+@keyframes ru-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(253, 224, 71, 0.9),
+      0 0 10px rgba(253, 224, 71, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px #fde047,
+      0 0 24px rgba(253, 224, 71, 0.95);
+  }
+}
+.ru-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-22 100 170)'%3E%3Crect x='55' y='30' width='90' height='126' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='66' y='62' font-family='Georgia' font-weight='800' font-size='30' fill='%230f172a'%3EA%3C/text%3E%3Cpath d='M118 100c-10 12-24 18-24 30 0 8 8 12 15 8-2 6-4 10-8 12h22c-4-2-6-6-8-12 7 4 15 0 15-8 0-12-14-18-24-30z' fill='%230f172a' transform='translate(-18 -4)'/%3E%3C/g%3E%3Cg transform='rotate(0 100 170)'%3E%3Crect x='55' y='26' width='90' height='126' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='66' y='58' font-family='Georgia' font-weight='800' font-size='30' fill='%23e11d48'%3EK%3C/text%3E%3Cpath d='M100 132c-22-16-34-28-34-42 0-10 8-16 16-16 8 0 14 6 18 12 4-6 10-12 18-12 8 0 16 6 16 16 0 14-12 26-34 42z' fill='%23e11d48' transform='translate(8 4) scale(.85)'/%3E%3C/g%3E%3Cg transform='rotate(22 100 170)'%3E%3Crect x='55' y='30' width='90' height='126' rx='10' fill='%236d28d9' stroke='%23fcd34d' stroke-width='4'/%3E%3Cpath d='M100 58l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z' fill='%23fcd34d'/%3E%3Ctext x='100' y='140' text-anchor='middle' font-family='Arial' font-weight='900' font-size='16' fill='%23fde68a' letter-spacing='2'%3EJOKER%3C/text%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Teen Patti: a deep emerald table with a gold rim. */
+.tp-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.13), transparent 60%),
+    radial-gradient(circle at 85% 110%, rgba(250, 204, 21, 0.16), transparent 45%),
+    linear-gradient(180deg, #0c6b5d 0%, #08493f 55%, #042b25 100%);
+}
+.tp-table {
+  background: radial-gradient(ellipse at 50% 40%, #11806f 0%, #0a5a4e 60%, #063d35 100%);
+  box-shadow:
+    inset 0 0 0 6px #b8862a,
+    inset 0 0 0 9px #f6dc8c,
+    inset 0 10px 30px rgba(0, 0, 0, 0.45),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.tp-chip {
+  background: repeating-conic-gradient(#fde047 0 30deg, #b45309 30deg 60deg);
+  box-shadow:
+    inset 0 0 0 4px #fef3c7,
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.tp-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-18 100 170)'%3E%3Crect x='55' y='30' width='90' height='126' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='66' y='64' font-family='Georgia' font-weight='800' font-size='32' fill='%23e11d48'%3EA%3C/text%3E%3C/g%3E%3Cg%3E%3Crect x='55' y='26' width='90' height='126' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='66' y='60' font-family='Georgia' font-weight='800' font-size='32' fill='%230f172a'%3EA%3C/text%3E%3C/g%3E%3Cg transform='rotate(18 100 170)'%3E%3Crect x='55' y='30' width='90' height='126' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='66' y='64' font-family='Georgia' font-weight='800' font-size='32' fill='%23e11d48'%3EA%3C/text%3E%3C/g%3E%3Ccircle cx='52' cy='168' r='20' fill='%23fde047' stroke='%23fff' stroke-width='5' stroke-dasharray='8 6'/%3E%3Ccircle cx='150' cy='172' r='20' fill='%2322c55e' stroke='%23fff' stroke-width='5' stroke-dasharray='8 6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Colour Clash: a deep violet table. */
+.cc-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(circle at 85% 110%, rgba(250, 204, 21, 0.14), transparent 45%),
+    linear-gradient(180deg, #5b21b6 0%, #3b0764 55%, #1e0538 100%);
+}
+.cc-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-20 100 170)'%3E%3Crect x='60' y='30' width='80' height='120' rx='12' fill='%23dc2626' stroke='%23fff' stroke-width='5'/%3E%3Cellipse cx='100' cy='90' rx='30' ry='46' fill='%23fff' transform='rotate(-24 100 90)'/%3E%3Ctext x='100' y='104' text-anchor='middle' font-family='Arial' font-weight='900' font-size='40' fill='%23dc2626'%3E7%3C/text%3E%3C/g%3E%3Cg transform='rotate(14 100 170)'%3E%3Crect x='60' y='30' width='80' height='120' rx='12' fill='%230f172a' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M100 90 L100 44 A30 46 0 0 1 130 90 Z' fill='%23dc2626'/%3E%3Cpath d='M100 90 L130 90 A30 46 0 0 1 100 136 Z' fill='%232563eb'/%3E%3Cpath d='M100 90 L100 136 A30 46 0 0 1 70 90 Z' fill='%2316a34a'/%3E%3Cpath d='M100 90 L70 90 A30 46 0 0 1 100 44 Z' fill='%23eab308'/%3E%3Ctext x='100' y='104' text-anchor='middle' font-family='Arial' font-weight='900' font-size='34' fill='%23fff' stroke='%230f172a' stroke-width='3' paint-order='stroke'%3E%2B4%3C/text%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Poker: a midnight-blue room round a green oval table with a wooden rail. */
+.pk-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(circle at 15% 110%, rgba(250, 204, 21, 0.12), transparent 45%),
+    linear-gradient(180deg, #1e293b 0%, #0f172a 60%, #020617 100%);
+}
+.pk-table {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse at center, #15803d 0%, #166534 55%, #14532d 100%);
+  box-shadow:
+    0 0 0 6px #7c2d12,
+    0 0 0 9px #a16207,
+    inset 0 0 40px rgba(0, 0, 0, 0.45),
+    0 14px 30px rgba(0, 0, 0, 0.55);
+}
+.pk-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-14 100 170)'%3E%3Crect x='50' y='34' width='86' height='120' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='62' y='68' font-family='Georgia' font-weight='800' font-size='30' fill='%230f172a'%3EK%3C/text%3E%3Cpath d='M93 96c0-14 22-14 22 0 0 10-11 16-11 24 0-8-11-14-11-24z' fill='%230f172a' transform='translate(-10 0)'/%3E%3C/g%3E%3Cg transform='rotate(12 100 170)'%3E%3Crect x='64' y='30' width='86' height='120' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='76' y='64' font-family='Georgia' font-weight='800' font-size='30' fill='%23e11d48'%3EA%3C/text%3E%3Cpath d='M107 120c-18-14-26-22-26-32 0-12 16-16 26-4 10-12 26-8 26 4 0 10-8 18-26 32z' fill='%23e11d48'/%3E%3C/g%3E%3Cg fill='%232563eb' stroke='%23fff' stroke-width='4' stroke-dasharray='7 5'%3E%3Cellipse cx='48' cy='178' rx='24' ry='9'/%3E%3Cellipse cx='48' cy='168' rx='24' ry='9'/%3E%3Cellipse cx='48' cy='158' rx='24' ry='9'/%3E%3C/g%3E%3Cg fill='%23dc2626' stroke='%23fff' stroke-width='4' stroke-dasharray='7 5'%3E%3Cellipse cx='156' cy='180' rx='24' ry='9'/%3E%3Cellipse cx='156' cy='170' rx='24' ry='9'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Chemin de fer: a burgundy salon round a green table with a brass rail. */
+.bc-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(circle at 85% 110%, rgba(250, 204, 21, 0.14), transparent 45%),
+    linear-gradient(180deg, #4c0519 0%, #2a0510 60%, #12020a 100%);
+}
+.bc-table {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse at center, #047857 0%, #065f46 55%, #064e3b 100%);
+  box-shadow:
+    0 0 0 6px #3f1d0b,
+    0 0 0 9px #ca8a04,
+    inset 0 0 40px rgba(0, 0, 0, 0.45),
+    0 14px 30px rgba(0, 0, 0, 0.55);
+}
+.bc-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-12 100 170)'%3E%3Crect x='46' y='36' width='84' height='118' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='58' y='70' font-family='Georgia' font-weight='800' font-size='30' fill='%23e11d48'%3E9%3C/text%3E%3Cpath d='M88 122c-16-12-22-19-22-27 0-10 13-13 22-3 9-10 22-7 22 3 0 8-6 15-22 27z' fill='%23e11d48'/%3E%3C/g%3E%3Cg transform='rotate(10 100 170)'%3E%3Crect x='70' y='30' width='84' height='118' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='82' y='64' font-family='Georgia' font-weight='800' font-size='30' fill='%230f172a'%3EK%3C/text%3E%3C/g%3E%3Crect x='20' y='150' width='70' height='34' rx='8' fill='%23ca8a04' stroke='%23fde68a' stroke-width='3'/%3E%3Ctext x='55' y='173' text-anchor='middle' font-family='Arial' font-weight='900' font-size='15' fill='%23451a03'%3EBANCO%3C/text%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Call Break: a deep teal room round a green table. */
+.cb-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(circle at 85% 110%, rgba(250, 204, 21, 0.14), transparent 45%),
+    linear-gradient(180deg, #115e59 0%, #134e4a 55%, #042f2e 100%);
+}
+.cb-table {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(ellipse at center, #15803d 0%, #166534 60%, #14532d 100%);
+  box-shadow:
+    0 0 0 5px #3f2a14,
+    0 0 0 8px #b45309,
+    inset 0 0 36px rgba(0, 0, 0, 0.45);
+}
+.cb-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-16 100 170)'%3E%3Crect x='48' y='36' width='84' height='118' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='60' y='70' font-family='Georgia' font-weight='800' font-size='30' fill='%230f172a'%3EA%3C/text%3E%3Cpath d='M90 92c-8 12-24 18-24 30 0 8 8 12 16 8-1 6-4 10-8 12h32c-4-2-7-6-8-12 8 4 16 0 16-8 0-12-16-18-24-30z' fill='%230f172a'/%3E%3C/g%3E%3Cg transform='rotate(14 100 170)'%3E%3Crect x='70' y='32' width='84' height='118' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='82' y='66' font-family='Georgia' font-weight='800' font-size='30' fill='%230f172a'%3EK%3C/text%3E%3C/g%3E%3Ccircle cx='40' cy='168' r='22' fill='%23fde047' stroke='%23fff' stroke-width='4'/%3E%3Ctext x='40' y='176' text-anchor='middle' font-family='Arial' font-weight='900' font-size='22' fill='%23713f12'%3E4%3C/text%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Blackjack tables: a navy room round a green half-moon table. */
+.bj-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    linear-gradient(180deg, #0c4a6e 0%, #082f49 60%, #020617 100%);
+}
+.bj-table {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(ellipse at 50% 0%, #15803d 0%, #166534 60%, #14532d 100%);
+  box-shadow:
+    0 0 0 6px #3f2a14,
+    0 0 0 9px #b45309,
+    inset 0 0 40px rgba(0, 0, 0, 0.45);
+}
+.bj-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-12 100 170)'%3E%3Crect x='48' y='36' width='84' height='118' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='60' y='70' font-family='Georgia' font-weight='800' font-size='30' fill='%230f172a'%3EA%3C/text%3E%3C/g%3E%3Cg transform='rotate(12 100 170)'%3E%3Crect x='70' y='32' width='84' height='118' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='82' y='66' font-family='Georgia' font-weight='800' font-size='30' fill='%23e11d48'%3EK%3C/text%3E%3C/g%3E%3Ccircle cx='42' cy='166' r='24' fill='%23fde047' stroke='%23fff' stroke-width='4'/%3E%3Ctext x='42' y='174' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='%23713f12'%3E21%3C/text%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Carrom: a warm wood room. */
+.cr-felt {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    linear-gradient(180deg, #7c2d12 0%, #431407 60%, #1c0a02 100%);
+}
+.cr-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='30' y='30' width='140' height='140' rx='10' fill='%23f2d49b' stroke='%235b3412' stroke-width='10'/%3E%3Ccircle cx='42' cy='42' r='8' fill='%231c1208'/%3E%3Ccircle cx='158' cy='42' r='8' fill='%231c1208'/%3E%3Ccircle cx='42' cy='158' r='8' fill='%231c1208'/%3E%3Ccircle cx='158' cy='158' r='8' fill='%231c1208'/%3E%3Ccircle cx='100' cy='100' r='9' fill='%23e11d48'/%3E%3Ccircle cx='82' cy='100' r='8' fill='%23fffaf0' stroke='%23b8a37a'/%3E%3Ccircle cx='118' cy='100' r='8' fill='%233b2f2f'/%3E%3Ccircle cx='100' cy='82' r='8' fill='%233b2f2f'/%3E%3Ccircle cx='100' cy='118' r='8' fill='%23fffaf0' stroke='%23b8a37a'/%3E%3Ccircle cx='100' cy='148' r='11' fill='%23fde68a' stroke='%23b45309' stroke-width='3'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+

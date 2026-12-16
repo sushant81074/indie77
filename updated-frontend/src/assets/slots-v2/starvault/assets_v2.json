@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "game": "starvault",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 3,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "astro": [
+        1,
+        0
+      ],
+      "rocket": [
+        2,
+        0
+      ],
+      "planet": [
+        0,
+        1
+      ],
+      "comet": [
+        1,
+        1
+      ],
+      "sat": [
+        2,
+        1
+      ],
+      "moon": [
+        0,
+        2
+      ],
+      "ufo": [
+        1,
+        2
+      ],
+      "C": [
+        2,
+        2
+      ]
+    }
+  }
+}

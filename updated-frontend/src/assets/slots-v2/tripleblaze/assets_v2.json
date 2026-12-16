@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "game": "tripleblaze",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 3,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "drag": [
+        1,
+        0
+      ],
+      "koi": [
+        2,
+        0
+      ],
+      "lotus": [
+        0,
+        1
+      ],
+      "fan": [
+        1,
+        1
+      ],
+      "knot": [
+        2,
+        1
+      ],
+      "crk": [
+        0,
+        2
+      ],
+      "C": [
+        1,
+        2
+      ]
+    }
+  }
+}

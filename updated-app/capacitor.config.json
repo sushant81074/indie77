@@ -1,0 +1,38 @@
+{
+  "appId": "com.indie.player",
+  "appName": "Indie77",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "indie.club"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#1a1a1a"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#1a1a1a",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#1a1a1a",
+      "overlaysWebView": false
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "updateUrl": "",
+      "statsUrl": "",
+      "channelUrl": "",
+      "appReadyTimeout": 20000,
+      "resetWhenUpdate": true,
+      "autoDeleteFailed": true,
+      "autoDeletePrevious": true,
+      "keepUrlPathAfterReload": true,
+      "shakeMenu": false,
+      "version": "29956064"
+    }
+  }
+}

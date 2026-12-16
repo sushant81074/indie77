@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "game": "sparklersky",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 4,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "rocket": [
+        1,
+        0
+      ],
+      "drum": [
+        2,
+        0
+      ],
+      "balloon": [
+        3,
+        0
+      ],
+      "spark": [
+        0,
+        1
+      ],
+      "A": [
+        1,
+        1
+      ],
+      "K": [
+        2,
+        1
+      ],
+      "Q": [
+        3,
+        1
+      ],
+      "J": [
+        0,
+        2
+      ],
+      "C": [
+        1,
+        2
+      ]
+    }
+  }
+}

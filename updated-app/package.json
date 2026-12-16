@@ -1,0 +1,25 @@
+{
+  "name": "logo-player-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android app (Capacitor) for the LOGO player site. The site's code is built from ../updated-frontend unchanged.",
+  "scripts": {
+    "build": "bash scripts/build-apk.sh",
+    "web": "bash scripts/build-web.sh",
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6",
+    "@capgo/capacitor-updater": "7.53.0",
+    "apk-updater": "file:../app-plugins/apk-updater"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11",
+    "playwright-core": "^1.49.1"
+  }
+}

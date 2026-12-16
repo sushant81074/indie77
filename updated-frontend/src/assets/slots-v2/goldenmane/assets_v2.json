@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "game": "goldenmane",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 4,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "S": [
+        1,
+        0
+      ],
+      "elephant": [
+        2,
+        0
+      ],
+      "rhino": [
+        3,
+        0
+      ],
+      "zebra": [
+        0,
+        1
+      ],
+      "giraffe": [
+        1,
+        1
+      ],
+      "A": [
+        2,
+        1
+      ],
+      "K": [
+        3,
+        1
+      ],
+      "Q": [
+        0,
+        2
+      ],
+      "J": [
+        1,
+        2
+      ],
+      "C": [
+        2,
+        2
+      ]
+    }
+  }
+}

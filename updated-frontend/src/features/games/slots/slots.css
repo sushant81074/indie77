@@ -1,0 +1,224 @@
+/* Slot machines: reel motion, wins, coins. `--cell` is one symbol's size. */
+@keyframes slot-roll { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.slot-roll { animation: slot-roll 0.34s linear infinite; filter: blur(1.8px); will-change: transform; }
+@keyframes slot-land {
+  0% { transform: translateY(calc(var(--cell) * -5)); }
+  70% { transform: translateY(calc(var(--cell) * -0.8)); }
+  100% { transform: translateY(calc(var(--cell) * -1)); }
+}
+.slot-land { animation: slot-land 0.44s cubic-bezier(.2, .75, .35, 1) both; }
+.slot-rest { transform: translateY(calc(var(--cell) * -1)); }
+
+@keyframes slot-win { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.13); } }
+.slot-win { animation: slot-win 0.75s ease-in-out infinite; }
+.slot-dim { opacity: 0.28; filter: saturate(0.5); transition: opacity 0.25s; }
+
+@keyframes slot-hot { 0%, 100% { box-shadow: inset 0 0 0 2px rgba(255, 224, 130, 0.25); } 50% { box-shadow: inset 0 0 30px 5px rgba(255, 224, 130, 0.8); } }
+.slot-hot { animation: slot-hot 0.5s ease-in-out infinite; }
+
+@keyframes slot-line { to { stroke-dashoffset: -0.6; } }
+.slot-line { stroke-dasharray: 0.22 0.08; animation: slot-line 0.6s linear infinite; }
+
+@keyframes slot-coin-in {
+  0% { transform: translateY(-130%) scale(0.6); opacity: 0; }
+  65% { transform: translateY(5%) scale(1.1); opacity: 1; }
+  100% { transform: none; }
+}
+.slot-coin-in { animation: slot-coin-in 0.42s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes slot-coin-shine { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.45); } }
+.slot-coin-shine { animation: slot-coin-shine 1.4s ease-in-out infinite; }
+
+@keyframes slot-seek { 0% { background-position: 0 0; } 100% { background-position: 0 200%; } }
+.slot-seek {
+  background-image: linear-gradient(180deg, transparent 0%, rgba(255, 220, 130, 0.35) 45%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 220, 130, 0.35) 55%, transparent 100%);
+  background-size: 100% 200%;
+  animation: slot-seek 0.45s linear infinite;
+}
+
+@keyframes slot-banner { 0% { transform: scale(0.3) rotate(-6deg); opacity: 0; } 55% { transform: scale(1.12) rotate(1deg); opacity: 1; } 100% { transform: scale(1); } }
+.slot-banner { animation: slot-banner 0.6s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes slot-lamp { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+.slot-lamp { animation: slot-lamp 0.6s ease-in-out infinite; }
+@keyframes slot-spin-btn { to { transform: rotate(360deg); } }
+.slot-spin-btn { animation: slot-spin-btn 0.7s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-win, .slot-hot, .slot-coin-shine, .slot-lamp { animation: none; }
+}
+
+/* V2: the anticipation reel's light, over the blurred symbols. */
+@keyframes slot-hot-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.slot-hot-glow {
+  background: linear-gradient(180deg, rgba(255, 214, 102, 0.35), transparent 22%, transparent 78%, rgba(255, 214, 102, 0.35));
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 160, 0.9), inset 0 0 calc(var(--cell) * 0.5) rgba(255, 196, 60, 0.75);
+  animation: slot-hot-glow 0.42s ease-in-out infinite;
+}
+
+/* V2 wins: a lit frame on each winning symbol. */
+.slot-win::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 18%;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(255, 236, 160, 0.95), 0 0 calc(var(--cell) * 0.18) rgba(255, 200, 60, 0.9), inset 0 0 calc(var(--cell) * 0.2) rgba(255, 220, 120, 0.55);
+  animation: slot-win-frame 0.75s ease-in-out infinite;
+}
+@keyframes slot-win-frame { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+/* V2 big win: rays, the tier title and the rolling amount. */
+@keyframes slot-bigwin-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.slot-bigwin-rays {
+  background: repeating-conic-gradient(from 0deg, var(--ray) 0deg 7deg, transparent 7deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+  animation: slot-bigwin-spin 14s linear infinite;
+}
+.slot-bigwin-title {
+  font-size: clamp(40px, 13cqw, 104px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(60, 25, 0, 0.55);
+}
+.slot-bigwin-amount {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: clamp(30px, 9cqw, 68px);
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(120, 53, 15, 0.9), 0 0 22px rgba(253, 224, 71, 0.75);
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot-win::after, .slot-bigwin-rays, .slot-hot-glow { animation: none; }
+}
+
+/* V2 loader and splash. */
+.slot-logo-shine { animation: slot-logo-glow 2.4s ease-in-out infinite; }
+@keyframes slot-logo-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 230, 150, 0)); }
+  50% { filter: drop-shadow(0 0 18px rgba(255, 230, 150, 0.55)); }
+}
+.slot-loader-frame {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.75), rgba(30, 20, 10, 0.85));
+  box-shadow: 0 0 0 1.5px var(--edge), 0 0 18px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+.slot-loader-fill {
+  background: linear-gradient(180deg, #fff8, transparent 55%), linear-gradient(90deg, var(--fill), #fff3c4, var(--fill));
+  box-shadow: 0 0 12px var(--fill);
+  transition: none;
+}
+.slot-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 40%), rgba(8, 6, 14, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.slot-maxwin {
+  background: linear-gradient(180deg, #fffbe6 10%, #fcd34d 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(60, 25, 0, 0.85)) drop-shadow(0 0 14px rgba(251, 191, 36, 0.55));
+}
+.slot-play-btn {
+  background: linear-gradient(180deg, #fff6c9 0%, #fcd34d 35%, #f59e0b 70%, #b45309 100%);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 6px 0 #78350f, 0 12px 26px rgba(0, 0, 0, 0.55), 0 0 30px rgba(251, 191, 36, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.slot-play-btn:hover { transform: translateY(-1px) scale(1.03); }
+.slot-play-btn:active { transform: translateY(4px); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 2px 0 #78350f, 0 6px 14px rgba(0, 0, 0, 0.55); }
+@media (prefers-reduced-motion: reduce) { .slot-logo-shine { animation: none; } }
+
+/* V2 controls: a glass bar trimmed with the machine's metal, and the spin button. */
+.slot-hud {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 45%, rgba(0, 0, 0, 0.25)), rgba(10, 8, 16, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--edge) 75%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.4), 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.slot-hud-btn {
+  color: #fff7e0;
+  background: linear-gradient(180deg, #5b5866 0%, #34313d 55%, #201e27 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 3px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s, filter 0.15s;
+}
+.slot-hud-btn:not(:disabled):hover { filter: brightness(1.18); }
+.slot-hud-btn:not(:disabled):active { transform: translateY(1px) scale(0.96); }
+.slot-hud-btn-on {
+  color: #3b1d00;
+  background: linear-gradient(180deg, #fff3c4 0%, var(--accent, #fbbf24) 55%, color-mix(in srgb, var(--accent, #fbbf24) 55%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 14px color-mix(in srgb, var(--accent, #fbbf24) 70%, transparent);
+}
+.slot-hud-btn-stop { color: #fff; background: linear-gradient(180deg, #fb7185, #be123c 60%, #7f1d1d); }
+.slot-hud-well {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.3));
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.slot-hud-round {
+  color: #3b1d00;
+  background: linear-gradient(180deg, #fff3c4, var(--accent, #fbbf24) 60%, color-mix(in srgb, var(--accent, #fbbf24) 50%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.slot-hud-round:not(:disabled):active { transform: translateY(1px); }
+.slot-hud-pop {
+  background: rgba(12, 10, 18, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--edge) 70%, transparent), 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+.slot-hud-buy {
+  color: #fff;
+  background: linear-gradient(180deg, #f0abfc 0%, #c026d3 50%, #6b21a8 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.5), 0 3px 0 #3b0764, 0 0 16px rgba(217, 70, 239, 0.45);
+}
+.slot-hud-buy:not(:disabled):active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 0 #3b0764; }
+@keyframes slot-spin-ring { to { transform: rotate(360deg); } }
+.slot-spin { color: #fff; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); transition: transform 0.1s; }
+.slot-spin:not(:disabled):active { transform: scale(0.94); }
+.slot-spin:disabled { filter: grayscale(0.6) brightness(0.75); }
+.slot-spin-ring {
+  background: conic-gradient(from 0deg, #fff8dc, var(--edge), #5c3b0a, var(--edge), #fff8dc, var(--edge), #5c3b0a, var(--edge), #fff8dc);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 65%, transparent);
+  animation: slot-spin-ring 6s linear infinite;
+}
+.slot-spin-busy .slot-spin-ring { animation-duration: 0.9s; }
+.slot-spin-core {
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 35%, #fff) 0%, var(--accent) 45%, color-mix(in srgb, var(--accent) 45%, #000) 100%);
+  box-shadow: inset 0 3px 2px rgba(255, 255, 255, 0.55), inset 0 -4px 6px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.slot-spin-core svg { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45)); }
+@media (prefers-reduced-motion: reduce) { .slot-spin-ring { animation: none; } }
+
+/* Art from a machine's pack (assets_v2.json). A button sheet holds four states side by side:
+   normal, hover, pressed, disabled. The art carries the button's icon and label, so the
+   code-drawn ones are hidden (the buy price and a running auto count stay on top). */
+.slot-art {
+  background-image: var(--art) !important;
+  background-size: 400% 100% !important;
+  background-position: 0% 0 !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  filter: none !important;
+}
+.slot-art:not(:disabled):hover { background-position: 33.333% 0 !important; }
+.slot-art:not(:disabled):active { background-position: 66.667% 0 !important; transform: none; }
+.slot-art:disabled { background-position: 100% 0 !important; opacity: 1 !important; }
+.slot-art.slot-art-bare > * { visibility: hidden; }
+/* A 9-slice panel (the HUD bar): the art is the whole bar, no glass or rim of our own. */
+.slot-panel-art {
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-style: solid;
+  border-color: transparent;
+  border-image-source: var(--art);
+  border-image-slice: 64 fill;
+  border-image-width: 32px;
+  border-image-repeat: stretch;
+}

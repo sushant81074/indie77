@@ -1,0 +1,69 @@
+/* The turn-based card games (cards/): one felt per game, a shared table and hero art. */
+.cg-table {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(ellipse at center, #15803d 0%, #166534 60%, #14532d 100%);
+  box-shadow:
+    0 0 0 5px #3f2a14,
+    0 0 0 8px #b45309,
+    inset 0 0 36px rgba(0, 0, 0, 0.45);
+}
+.cg-table-blue {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(ellipse at center, #1d4ed8 0%, #1e3a8a 65%, #172554 100%);
+  box-shadow:
+    0 0 0 5px #3f2a14,
+    0 0 0 8px #a16207,
+    inset 0 0 36px rgba(0, 0, 0, 0.45);
+}
+.cg-table-wine {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(ellipse at center, #9f1239 0%, #881337 65%, #4c0519 100%);
+  box-shadow:
+    0 0 0 5px #3f2a14,
+    0 0 0 8px #ca8a04,
+    inset 0 0 36px rgba(0, 0, 0, 0.45);
+}
+/* Straight Rummy: a warm walnut room. */
+.cg-felt-rummy {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(circle at 85% 110%, rgba(250, 204, 21, 0.14), transparent 45%),
+    linear-gradient(180deg, #78350f 0%, #57290b 55%, #2b1405 100%);
+}
+/* Gin Rummy: a midnight club. */
+.cg-felt-gin {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(circle at 15% 110%, rgba(56, 189, 248, 0.16), transparent 45%),
+    linear-gradient(180deg, #1e293b 0%, #0f172a 60%, #020617 100%);
+}
+/* Canasta: a sunlit terracotta courtyard. */
+.cg-felt-canasta {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(circle at 85% 110%, rgba(253, 224, 71, 0.18), transparent 45%),
+    linear-gradient(180deg, #c2410c 0%, #9a3412 55%, #431407 100%);
+}
+/* Hand & Foot: a plum parlour. */
+.cg-felt-handfoot {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(circle at 15% 110%, rgba(244, 114, 182, 0.18), transparent 45%),
+    linear-gradient(180deg, #6b21a8 0%, #4c1d95 55%, #1e1b4b 100%);
+}
+.cg-hero-art {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg transform='rotate(-24 100 175)'%3E%3Crect x='44' y='40' width='80' height='112' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='56' y='72' font-family='Georgia' font-weight='800' font-size='28' fill='%23e11d48'%3E7%3C/text%3E%3C/g%3E%3Cg transform='rotate(-6 100 175)'%3E%3Crect x='60' y='34' width='80' height='112' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='72' y='66' font-family='Georgia' font-weight='800' font-size='28' fill='%23e11d48'%3E8%3C/text%3E%3C/g%3E%3Cg transform='rotate(12 100 175)'%3E%3Crect x='76' y='30' width='80' height='112' rx='10' fill='%23fffdf5' stroke='%23cbd5e1' stroke-width='3'/%3E%3Ctext x='88' y='62' font-family='Georgia' font-weight='800' font-size='28' fill='%23e11d48'%3E9%3C/text%3E%3Cpath d='M116 112c-14-10-20-17-20-24 0-9 12-12 20-3 8-9 20-6 20 3 0 7-6 14-20 24z' fill='%23e11d48'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+.cg-meld {
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.cg-meld-target {
+  box-shadow: inset 0 0 0 2px #fcd34d;
+  cursor: pointer;
+}

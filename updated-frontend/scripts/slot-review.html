@@ -1,0 +1,37 @@
+<!doctype html>
+<!--
+  Slots V2 symbol sheet: every symbol of one machine, drawn once into a grid
+  of square cells on a transparent page. scripts/render-slot-textures.sh
+  screenshots it into src/assets/slots-v2/<game>/symbols.webp and writes the
+  frame map to assets_v2.json.
+  Open by hand: http://localhost:5173/scripts/slot-textures.html?game=neonsevens
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Slot review</title>
+    <link rel="stylesheet" href="/src/fonts.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+      .size-full {
+        width: 100%;
+        height: 100%;
+      }
+      .overflow-visible {
+        overflow: visible;
+      }
+      .absolute {
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/scripts/slot-review.jsx"></script>
+  </body>
+</html>

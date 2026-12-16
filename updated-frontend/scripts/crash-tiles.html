@@ -1,0 +1,153 @@
+<!doctype html>
+<!--
+  Renders a crash game's lobby tile (666 x 900) from the live game's own
+  scene: its backdrop, the craft mid-flight with its trail, and the title.
+  Served by the Vite dev server; scripts/render-crash-tiles.sh screenshots
+  it once per game into src/assets/lobby/covers/<game>.webp.
+  Open by hand: http://localhost:5173/scripts/crash-tiles.html?game=jetx
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Crash tile</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Outfit:wght@700;800&display=swap" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 666px;
+        height: 900px;
+        overflow: hidden;
+        background: #05060c;
+      }
+      #tile {
+        position: relative;
+        width: 666px;
+        height: 900px;
+        overflow: hidden;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 666px;
+        height: 900px;
+      }
+      .frame {
+        position: absolute;
+        inset: 16px;
+        border-radius: 34px;
+        border: 2px solid var(--accent);
+        opacity: 0.55;
+        box-shadow: inset 0 0 40px color-mix(in srgb, var(--accent) 25%, transparent);
+      }
+      .shade {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 380px;
+        background: linear-gradient(180deg, rgba(5, 6, 12, 0) 0%, rgba(5, 6, 12, 0.72) 55%, rgba(5, 6, 12, 0.92) 100%);
+      }
+      .text {
+        position: absolute;
+        inset: auto 0 64px 0;
+        text-align: center;
+        font-family: Outfit, "Arial Black", Arial, sans-serif;
+      }
+      .tag {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 999px;
+        font: 800 22px/1 Inter, Arial, sans-serif;
+        letter-spacing: 0.22em;
+        color: #fff;
+        background: color-mix(in srgb, var(--accent) 70%, black);
+        box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent);
+      }
+      .title {
+        margin-top: 18px;
+        font-weight: 800;
+        line-height: 0.92;
+        letter-spacing: -0.01em;
+        color: var(--title);
+        text-shadow:
+          0 0 28px color-mix(in srgb, var(--accent) 75%, transparent),
+          0 6px 0 rgba(0, 0, 0, 0.55),
+          0 10px 30px rgba(0, 0, 0, 0.8);
+      }
+      .badge {
+        position: absolute;
+        top: 44px;
+        right: 44px;
+        padding: 10px 18px;
+        border-radius: 16px;
+        font: 800 34px/1 Outfit, "Arial Black", sans-serif;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.45);
+        border: 2px solid color-mix(in srgb, var(--accent) 80%, white);
+        box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="tile">
+      <canvas id="stage"></canvas>
+      <div class="shade"></div>
+      <div class="badge" id="badge"></div>
+      <div class="text">
+        <span class="tag" id="tag"></span>
+        <div class="title" id="title"></div>
+      </div>
+      <div class="frame"></div>
+    </div>
+    <script type="module">
+      import { CrashRenderer } from "/src/features/games/crash/stage/engine.js";
+      import { createScene } from "/src/features/games/crash/stage/scenes.js";
+
+      const TILES = {
+        jetx: { stage: "jet", title: ["JETX"], size: 150, tag: "CRASH", accent: "#facc15", color: "#fde047", until: 2.62 },
+        footballx: { stage: "ball", title: ["FOOTBALL", "X"], size: 112, tag: "CRASH", accent: "#4ade80", color: "#f0fdf4", until: 2.18 },
+        aviatorx: { stage: "biplane", title: ["AVIATOR", "X"], size: 118, tag: "CRASH", accent: "#fb923c", color: "#ffedd5", until: 3.41 },
+        blastoff: { stage: "rocket", title: ["BLAST", "OFF"], size: 128, tag: "CRASH", accent: "#a855f7", color: "#f3e8ff", until: 4.86 },
+        crashroyale: { stage: "curve", title: ["CRASH", "ROYALE"], size: 112, tag: "CRASH", accent: "#e879f9", color: "#ecfeff", until: 7.25 },
+        rider: { stage: "bike", title: ["RIDER"], size: 150, tag: "CRASH", accent: "#f472b6", color: "#fdf4ff", until: 3.12 },
+        cricketx: { stage: "cricket", title: ["CRICKET", "X"], size: 118, tag: "CRASH", accent: "#fb923c", color: "#fff7ed", until: 2.46 },
+        balloonx: { stage: "balloon", title: ["BALLOON", "X"], size: 118, tag: "CRASH", accent: "#f43f5e", color: "#fff1f2", until: 6.4 },
+        aviator5x: { stage: "plane", title: ["5X", "AVIATOR"], size: 112, tag: "OVER · UNDER", accent: "#f43f5e", color: "#ffe4e6", until: 5 },
+      };
+
+      const key = new URLSearchParams(location.search).get("game") ?? "jetx";
+      const tile = TILES[key];
+      const root = document.documentElement;
+      root.style.setProperty("--accent", tile.accent);
+      root.style.setProperty("--title", tile.color);
+      document.getElementById("tag").textContent = tile.tag;
+      document.getElementById("badge").textContent = `${tile.until.toFixed(2)}x`;
+      document.getElementById("title").innerHTML = tile.title.map((line) => `<div style="font-size:${tile.size}px">${line}</div>`).join("");
+
+      // The live scene, with the axes hidden and the flight framed in the
+      // upper part of the tile, above the title.
+      const scene = createScene(tile.stage);
+      scene.grid = { line: "rgba(0,0,0,0)", label: "rgba(0,0,0,0)", tick: "rgba(0,0,0,0)" };
+      scene.sizeRatio = 0.3;
+      // No shading under the curve: on a still image it reads as a box.
+      scene.curve = { ...scene.curve, fillTop: "rgba(0,0,0,0)", fillBottom: "rgba(0,0,0,0)" };
+      const renderer = new CrashRenderer(document.getElementById("stage"), scene);
+      renderer.plot = () => ({ l: 40, t: 250, r: 520, b: 570 });
+      // Bigger crafts than the live stage allows.
+      renderer.craftSize = () => (tile.stage === "ball" || tile.stage === "cricket" ? 250 : tile.stage === "balloon" ? 200 : 225);
+
+      // Fly from 1x up to the tile's multiplier, frame by frame, so the trail
+      // and exhaust build up as they do in the game.
+      const growth = 0.08;
+      const end = (Math.log(tile.until) / growth) * 1000;
+      const frames = 150;
+      const markers = key === "aviator5x" ? [{ m: 5, label: "5x", color: "#e11d48" }] : undefined;
+      await document.fonts.ready;
+      for (let i = 0; i <= frames; i += 1) {
+        const elapsed = end * (0.55 + 0.45 * (i / frames));
+        renderer.render({ phase: "flying", multiplier: Math.exp((growth * elapsed) / 1000), elapsed, growth, markers });
+        await new Promise((resolve) => setTimeout(resolve, 16));
+      }
+      document.title = "ready";
+    </script>
+  </body>
+</html>

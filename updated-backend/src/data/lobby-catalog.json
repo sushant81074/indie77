@@ -1,0 +1,928 @@
+[
+  {
+    "id": "crash",
+    "title": "Crash Games",
+    "games": [
+      {
+        "id": "aviatorx2",
+        "name": "Aviator X2.0"
+      },
+      {
+        "id": "aviator",
+        "name": "Aviator"
+      },
+      {
+        "id": "planecrash",
+        "name": "Plane Crash"
+      },
+      {
+        "id": "carrierace",
+        "name": "Carrier Ace"
+      },
+      {
+        "id": "marketrush",
+        "name": "Market Rush"
+      },
+      {
+        "id": "rocketqueen",
+        "name": "Rocket Queen"
+      },
+      {
+        "id": "jetx",
+        "name": "JetX"
+      },
+      {
+        "id": "rider",
+        "name": "Rider"
+      },
+      {
+        "id": "cricketx",
+        "name": "Cricket X"
+      },
+      {
+        "id": "sugardaddy",
+        "name": "Sugar Daddy"
+      },
+      {
+        "id": "crimeempire",
+        "name": "Crime Empire"
+      },
+      {
+        "id": "astronaut",
+        "name": "Astronaut"
+      },
+      {
+        "id": "trainrush",
+        "name": "Train Rush"
+      },
+      {
+        "id": "tropicana",
+        "name": "Tropicana"
+      },
+      {
+        "id": "airjet",
+        "name": "Air Jet"
+      },
+      {
+        "id": "aero",
+        "name": "Aero"
+      },
+      {
+        "id": "footballx",
+        "name": "Football X"
+      },
+      {
+        "id": "balloonx",
+        "name": "Balloon"
+      },
+      {
+        "id": "aviatorx",
+        "name": "AviatorX"
+      },
+      {
+        "id": "blastoff",
+        "name": "Blast Off"
+      },
+      {
+        "id": "crashroyale",
+        "name": "Crash Royale"
+      },
+      {
+        "id": "aviator5x",
+        "name": "5X Aviator"
+      }
+    ]
+  },
+  {
+    "id": "multiplayer",
+    "title": "Multiplayer",
+    "games": [
+      {
+        "id": "pokerlive",
+        "name": "Poker"
+      },
+      {
+        "id": "chemmy",
+        "name": "Chemin de fer"
+      },
+      {
+        "id": "callbreak",
+        "name": "Call Break"
+      },
+      {
+        "id": "blackjacktable",
+        "name": "Blackjack Tables"
+      },
+      {
+        "id": "carrom",
+        "name": "Carrom"
+      },
+      {
+        "id": "colourclash",
+        "name": "Colour Clash"
+      },
+      {
+        "id": "teenpattilive",
+        "name": "Teen Patti Live"
+      },
+      {
+        "id": "rummylive",
+        "name": "Rummy Live"
+      },
+      {
+        "id": "rummytour",
+        "name": "Pool & Deals Rummy"
+      },
+      {
+        "id": "ludolive",
+        "name": "Ludo Live"
+      },
+      {
+        "id": "snakesladderslive",
+        "name": "Snakes & Ladders Live"
+      }
+    ]
+  },
+  {
+    "id": "chess",
+    "title": "Chess",
+    "games": [
+      {
+        "id": "chess",
+        "name": "Chess"
+      },
+      {
+        "id": "chess960",
+        "name": "Chess960"
+      },
+      {
+        "id": "threecheck",
+        "name": "Three-check"
+      },
+      {
+        "id": "kingofthehill",
+        "name": "King of the Hill"
+      },
+      {
+        "id": "atomic",
+        "name": "Atomic Chess"
+      },
+      {
+        "id": "crazyhouse",
+        "name": "Crazyhouse"
+      },
+      {
+        "id": "antichess",
+        "name": "Antichess"
+      },
+      {
+        "id": "horde",
+        "name": "Horde"
+      },
+      {
+        "id": "racingkings",
+        "name": "Racing Kings"
+      }
+    ]
+  },
+  {
+    "id": "rummygames",
+    "title": "Rummy Games",
+    "games": [
+      {
+        "id": "ginrummy",
+        "name": "Gin Rummy"
+      },
+      {
+        "id": "canasta",
+        "name": "Canasta"
+      },
+      {
+        "id": "handfoot",
+        "name": "Hand & Foot"
+      },
+      {
+        "id": "straightrummy",
+        "name": "Straight Rummy"
+      }
+    ]
+  },
+  {
+    "id": "solocards",
+    "title": "Solo Card Games",
+    "games": [
+      {
+        "id": "klondike",
+        "name": "Klondike Solitaire"
+      },
+      {
+        "id": "freecell",
+        "name": "FreeCell"
+      },
+      {
+        "id": "spider",
+        "name": "Spider Solitaire"
+      },
+      {
+        "id": "twintiles",
+        "name": "Twin Tiles"
+      }
+    ]
+  },
+  {
+    "id": "trickcards",
+    "title": "Trick-Taking Games",
+    "games": [
+      {
+        "id": "hearts",
+        "name": "Hearts"
+      },
+      {
+        "id": "spades",
+        "name": "Spades"
+      },
+      {
+        "id": "euchre",
+        "name": "Euchre"
+      },
+      {
+        "id": "whist",
+        "name": "Whist"
+      },
+      {
+        "id": "sergeantmajor",
+        "name": "Sergeant Major"
+      },
+      {
+        "id": "pinochle",
+        "name": "Pinochle"
+      },
+      {
+        "id": "ddpinochle",
+        "name": "Double Deck Pinochle"
+      },
+      {
+        "id": "bridge",
+        "name": "Bridge"
+      },
+      {
+        "id": "sheepshead",
+        "name": "Sheepshead"
+      },
+      {
+        "id": "twentynine",
+        "name": "Twenty-Nine"
+      }
+    ]
+  },
+  {
+    "id": "classiccards",
+    "title": "Classic Card Games",
+    "games": [
+      {
+        "id": "cribbage",
+        "name": "Cribbage"
+      },
+      {
+        "id": "crazyeights",
+        "name": "Crazy Eights"
+      },
+      {
+        "id": "gofish",
+        "name": "Go Fish"
+      },
+      {
+        "id": "oldmaid",
+        "name": "Old Maid"
+      }
+    ]
+  },
+  {
+    "id": "tables",
+    "title": "Card Games",
+    "games": [
+      {
+        "id": "pokerking",
+        "name": "Poker King"
+      },
+      {
+        "id": "baccaratroyale",
+        "name": "Baccarat Royale"
+      },
+      {
+        "id": "table-andarbahar",
+        "name": "Andar Bahar"
+      },
+      {
+        "id": "nonstopmatch",
+        "name": "Non Stop Match"
+      },
+      {
+        "id": "table-teenpatti",
+        "name": "Teen Patti"
+      },
+      {
+        "id": "table-dtl",
+        "name": "Dragon Tiger Lion"
+      },
+      {
+        "id": "table-dragontiger",
+        "name": "Dragon Tiger"
+      },
+      {
+        "id": "baccaratlive",
+        "name": "Baccarat Live"
+      },
+      {
+        "id": "dealer-threecard",
+        "name": "Three Card Poker"
+      },
+      {
+        "id": "dealer-uth",
+        "name": "Ultimate Texas Hold'em"
+      },
+      {
+        "id": "dealer-casinoholdem",
+        "name": "Casino Hold'em"
+      },
+      {
+        "id": "dealer-caribbean",
+        "name": "Caribbean Stud Poker"
+      },
+      {
+        "id": "dealer-letitride",
+        "name": "Let It Ride"
+      },
+      {
+        "id": "dealer-war",
+        "name": "Casino War"
+      },
+      {
+        "id": "dealer-paigow",
+        "name": "Pai Gow Poker"
+      },
+      {
+        "id": "table-baccarat",
+        "name": "Baccarat"
+      },
+      {
+        "id": "table-blackjack",
+        "name": "Blackjack"
+      },
+      {
+        "id": "table-lucky7",
+        "name": "Lucky 7"
+      },
+      {
+        "id": "table-muflis",
+        "name": "Teen Patti Muflis"
+      },
+      {
+        "id": "table-aaa",
+        "name": "Amar Akbar Anthony"
+      },
+      {
+        "id": "table-updown7",
+        "name": "7 Up 7 Down"
+      },
+      {
+        "id": "table-redblack",
+        "name": "Red & Black"
+      },
+      {
+        "id": "bankersdeal",
+        "name": "Banker's Deal"
+      },
+      {
+        "id": "hilo",
+        "name": "Crash Hi-Lo"
+      },
+      {
+        "id": "twentyone",
+        "name": "Twenty-One"
+      },
+      {
+        "id": "fouraces",
+        "name": "Four Aces"
+      },
+      {
+        "id": "redqueen",
+        "name": "Red Queen"
+      }
+    ]
+  },
+  {
+    "id": "mines",
+    "title": "Mines",
+    "games": [
+      {
+        "id": "zombierun",
+        "name": "Zombie Run"
+      },
+      {
+        "id": "sixorout",
+        "name": "Six or Out"
+      },
+      {
+        "id": "mines",
+        "name": "Mines"
+      },
+      {
+        "id": "hotmines",
+        "name": "Hot Mines"
+      },
+      {
+        "id": "chickenroad",
+        "name": "Chicken Road"
+      },
+      {
+        "id": "fruittower",
+        "name": "Fruit Tower"
+      },
+      {
+        "id": "pumpkinpatch",
+        "name": "Pumpkin Patch"
+      },
+      {
+        "id": "furystairs",
+        "name": "Fury Stairs"
+      },
+      {
+        "id": "boombasket",
+        "name": "Boom Basket"
+      },
+      {
+        "id": "findthestone",
+        "name": "Find the Stone"
+      },
+      {
+        "id": "goal",
+        "name": "Goal"
+      },
+      {
+        "id": "turbomines",
+        "name": "Turbo Mines"
+      },
+      {
+        "id": "cricketmines",
+        "name": "Cricket Mines"
+      }
+    ]
+  },
+  {
+    "id": "slots",
+    "title": "Slots",
+    "games": [
+      {
+        "id": "canyonstampede",
+        "name": "Canyon Stampede"
+      },
+      {
+        "id": "velvetbull",
+        "name": "Velvet Bull"
+      },
+      {
+        "id": "bisoncoinrush",
+        "name": "Bison Coin Rush"
+      },
+      {
+        "id": "sunfirepharaoh",
+        "name": "Sunfire Pharaoh"
+      },
+      {
+        "id": "savannacoins",
+        "name": "Savanna Coins"
+      },
+      {
+        "id": "goldenmane",
+        "name": "Golden Mane"
+      },
+      {
+        "id": "winterhowl",
+        "name": "Winter Howl"
+      },
+      {
+        "id": "hollowmanor",
+        "name": "Hollow Manor"
+      },
+      {
+        "id": "blastshaft",
+        "name": "Blast Shaft"
+      },
+      {
+        "id": "bayoubounty",
+        "name": "Bayou Bounty"
+      },
+      {
+        "id": "marshdecoy",
+        "name": "Marsh Decoy"
+      },
+      {
+        "id": "graveshift",
+        "name": "Grave Shift"
+      },
+      {
+        "id": "coldcontract",
+        "name": "Cold Contract"
+      },
+      {
+        "id": "contrabandcheck",
+        "name": "Contraband Check"
+      },
+      {
+        "id": "rumrunners",
+        "name": "Rum Runners"
+      },
+      {
+        "id": "ironcrawler",
+        "name": "Iron Crawler"
+      },
+      {
+        "id": "outlawridge",
+        "name": "Outlaw Ridge"
+      },
+      {
+        "id": "boomtownmarshal",
+        "name": "Boomtown Marshal"
+      },
+      {
+        "id": "lockdownyard",
+        "name": "Lockdown Yard"
+      },
+      {
+        "id": "riotamp",
+        "name": "Riot Amp"
+      },
+      {
+        "id": "mudcatrun",
+        "name": "Mudcat Run"
+      },
+      {
+        "id": "catacombkeys",
+        "name": "Catacomb Keys"
+      },
+      {
+        "id": "megamunch",
+        "name": "Mega Munch"
+      },
+      {
+        "id": "coincloudburst",
+        "name": "Coin Cloudburst"
+      },
+      {
+        "id": "lodgehappyhour",
+        "name": "Lodge Happy Hour"
+      },
+      {
+        "id": "deeptorpedo",
+        "name": "Deep Torpedo"
+      },
+      {
+        "id": "heartbreakhavoc",
+        "name": "Heartbreak Havoc"
+      },
+      {
+        "id": "oddityshow",
+        "name": "Oddity Show"
+      },
+      {
+        "id": "staticward",
+        "name": "Static Ward"
+      },
+      {
+        "id": "monsooncellblock",
+        "name": "Monsoon Cellblock"
+      },
+      {
+        "id": "tunnelbreakout",
+        "name": "Tunnel Breakout"
+      },
+      {
+        "id": "lastmilerow",
+        "name": "Last Mile Row"
+      },
+      {
+        "id": "boltcastle",
+        "name": "Boltworks Castle"
+      },
+      {
+        "id": "flaresevens",
+        "name": "Flare Sevens"
+      },
+      {
+        "id": "cloverpyre",
+        "name": "Clover Pyre"
+      },
+      {
+        "id": "crimsoncourt",
+        "name": "Crimson Court"
+      },
+      {
+        "id": "rubythrone",
+        "name": "Ruby Throne"
+      },
+      {
+        "id": "dragongate",
+        "name": "Dragon Gate"
+      },
+      {
+        "id": "frostfiresevens",
+        "name": "Frostfire Sevens"
+      },
+      {
+        "id": "bamboobank",
+        "name": "Bamboo Bank"
+      },
+      {
+        "id": "beckoningcats",
+        "name": "Beckoning Cats"
+      },
+      {
+        "id": "duskwolf",
+        "name": "Dusk Wolf"
+      },
+      {
+        "id": "tripleblaze",
+        "name": "Triple Blaze"
+      },
+      {
+        "id": "sparklersky",
+        "name": "Sparkler Sky"
+      },
+      {
+        "id": "prosperityspiral",
+        "name": "Prosperity Spiral"
+      },
+      {
+        "id": "thunderclap",
+        "name": "Thunderclap Sevens"
+      },
+      {
+        "id": "safecracker",
+        "name": "Safecracker Gulch"
+      },
+      {
+        "id": "carnivalheat",
+        "name": "Carnival Heat"
+      },
+      {
+        "id": "overloadcircuit",
+        "name": "Overload Circuit"
+      },
+      {
+        "id": "hexhat",
+        "name": "Hex & Hat"
+      },
+      {
+        "id": "jadeelders",
+        "name": "Jade Elders"
+      },
+      {
+        "id": "northstar",
+        "name": "North Star Night"
+      },
+      {
+        "id": "charmcauldron",
+        "name": "Charm Cauldron"
+      },
+      {
+        "id": "ironvow",
+        "name": "Iron Vow"
+      },
+      {
+        "id": "starvault",
+        "name": "Star Vault"
+      }
+    ]
+  },
+  {
+    "id": "lottery",
+    "title": "Lottery",
+    "games": [
+      {
+        "id": "speedloto",
+        "name": "Speed Loto"
+      },
+      {
+        "id": "win-go",
+        "name": "Win Go"
+      },
+      {
+        "id": "k3",
+        "name": "K3"
+      },
+      {
+        "id": "5d",
+        "name": "5D"
+      },
+      {
+        "id": "colorpredict",
+        "name": "Color Prediction"
+      },
+      {
+        "id": "instantlotto",
+        "name": "Instant Lottery"
+      },
+      {
+        "id": "quick3d",
+        "name": "Quick 3D"
+      },
+      {
+        "id": "luckyball",
+        "name": "Lucky Ball"
+      },
+      {
+        "id": "colorspin",
+        "name": "Color Spin"
+      },
+      {
+        "id": "dreamwheel",
+        "name": "Dream Wheel"
+      },
+      {
+        "id": "cricketwheel",
+        "name": "Cricket Wheel"
+      },
+      {
+        "id": "bigsmall",
+        "name": "Big Small"
+      },
+      {
+        "id": "fishprawncrab",
+        "name": "Fish Prawn Crab"
+      },
+      {
+        "id": "sevenupdown",
+        "name": "7 Up 7 Down"
+      },
+      {
+        "id": "bozo",
+        "name": "Bozó Brasileiro"
+      },
+      {
+        "id": "magicdice",
+        "name": "Magic Dice"
+      },
+      {
+        "id": "rps",
+        "name": "Rock Paper Scissors"
+      },
+      {
+        "id": "spinstrike",
+        "name": "Spin Strike"
+      },
+      {
+        "id": "doubleroll",
+        "name": "Double Roll"
+      }
+    ]
+  },
+  {
+    "id": "instant",
+    "title": "Instant Games",
+    "games": [
+      {
+        "id": "bingostar",
+        "name": "Bingo Star"
+      },
+      {
+        "id": "keno",
+        "name": "Keno"
+      },
+      {
+        "id": "ludo30x",
+        "name": "Ludo 30x"
+      },
+      {
+        "id": "striker",
+        "name": "Striker"
+      },
+      {
+        "id": "snakesladders",
+        "name": "Snakes & Ladders"
+      },
+      {
+        "id": "robodice",
+        "name": "Robo Dice"
+      },
+      {
+        "id": "headstails",
+        "name": "Heads & Tails XY"
+      },
+      {
+        "id": "novaplinko",
+        "name": "Nova Plinko"
+      },
+      {
+        "id": "plinko",
+        "name": "Plinko"
+      },
+      {
+        "id": "lines",
+        "name": "Lines"
+      },
+      {
+        "id": "vortex",
+        "name": "Vortex"
+      },
+      {
+        "id": "twist",
+        "name": "Twist"
+      },
+      {
+        "id": "tikiquest",
+        "name": "Tiki Quest"
+      },
+      {
+        "id": "forestarrow",
+        "name": "Forest Arrow"
+      },
+      {
+        "id": "popcorn",
+        "name": "Popcorn"
+      },
+      {
+        "id": "luckydigits",
+        "name": "Lucky Digits"
+      },
+      {
+        "id": "doublewheel",
+        "name": "Double Wheel"
+      },
+      {
+        "id": "colortwo",
+        "name": "Color 2.0"
+      },
+      {
+        "id": "magicidol",
+        "name": "Magic Idol"
+      },
+      {
+        "id": "luckyspin",
+        "name": "Lucky Spin"
+      },
+      {
+        "id": "fastfielder",
+        "name": "Fast Fielder"
+      },
+      {
+        "id": "moreorless",
+        "name": "More or Less"
+      },
+      {
+        "id": "dice",
+        "name": "Dice"
+      },
+      {
+        "id": "rocketdice",
+        "name": "Rocket Dice"
+      },
+      {
+        "id": "goalpenalty",
+        "name": "Goal Penalty"
+      },
+      {
+        "id": "battlecricket",
+        "name": "Battle Cricket"
+      },
+      {
+        "id": "coinflip",
+        "name": "Coin Flip"
+      },
+      {
+        "id": "thimbles",
+        "name": "Thimbles"
+      }
+    ]
+  },
+  {
+    "id": "roulette",
+    "title": "Roulette",
+    "games": [
+      {
+        "id": "miniroulette",
+        "name": "Mini Roulette"
+      },
+      {
+        "id": "flashroulette",
+        "name": "Flash Roulette"
+      },
+      {
+        "id": "penaltyroulette",
+        "name": "Penalty Roulette"
+      },
+      {
+        "id": "car-roulette",
+        "name": "Car Roulette"
+      },
+      {
+        "id": "zoo-roulette",
+        "name": "Zoo Roulette"
+      },
+      {
+        "id": "number-roulette",
+        "name": "Number Roulette"
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- The app's dark background before its stylesheet loads (no white flash). -->
+    <style id="boot-bg">html,body{background:#1a1a1a;color-scheme:dark}</style>
+    <!-- A panel with the light "saffron" theme (remembered from the last visit) starts white instead. -->
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/brand/indie-icon.png" />
+    <link rel="apple-touch-icon" href="/brand/indie-icon.png" />
+    <!-- Its tab icon and phone bar colour too, so a reload never flashes the default ones. -->
+    <script>try{var b=JSON.parse(localStorage.getItem("admin-brand:v1"));var d={"onexbt":"light","fairplay":"dark","hyper":"dark","parimth":"dark","jetsetspn":"dark","goldenbt":"dark","rolletto":"dark","winstler":"dark","spintime":"dark","gxmble":"dark","trixino":"dark","frestbt":"dark","jackofalltrades":"dark","mystakebt":"dark","donbt":"dark","kasino":"dark","indie":"dark"};var k=b&&b.theme;if(k&&d[k]){var s={};try{s=JSON.parse(localStorage.getItem("admin-mode:v1"))||{}}catch(e){}k=k+"-"+(s[b.theme]=="light"||s[b.theme]=="dark"?s[b.theme]:d[b.theme]);document.documentElement.dataset.mode=k.split("-")[1]}var c={"saffron":["#ae4600","#fff","light"],"reddyanna":["#0088cc","#fff","light"],"royalwin":["#0a0a0a","#0a0a0a","dark"],"onexbt-light":["#1d4268","#1d4268","light"],"onexbt-dark":["#0e1a27","#0e1a27","dark"],"fairplay-light":["#ffffff","#f2f2f2","light"],"fairplay-dark":["#000000","#000","dark"],"hyper-light":["#ffffff","#f0f2f4","light"],"hyper-dark":["#12171b","#12171b","dark"],"parimth-dark":["#161617","#060606","dark"],"parimth-light":["#f8ff13","#f9faed","light"],"jetsetspn-dark":["#0a0a0a","#0a0a0a","dark"],"jetsetspn-light":["#cfad63","#faf6ed","light"],"goldenbt-dark":["#231f20","#000000","dark"],"goldenbt-light":["#f1ac33","#faf5ed","light"],"rolletto-dark":["#001c2d","#001c2d","dark"],"rolletto-light":["#1ee7a6","#edfaf6","light"],"winstler-dark":["#17181e","#17181e","dark"],"winstler-light":["#ead227","#faf8ed","light"],"spintime-dark":["#0e0825","#0e0825","dark"],"spintime-light":["#e8ab08","#faf6ed","light"],"gxmble-dark":["#070618","#070618","dark"],"gxmble-light":["#e34184","#faedf2","light"],"trixino-dark":["#0a0a19","#0a0a19","dark"],"trixino-light":["#9d1aee","#f5edfa","light"],"frestbt-dark":["#0a0a0d","#18181f","dark"],"frestbt-light":["#ff4b26","#faefed","light"],"jackofalltrades-dark":["#0c121e","#0c121e","dark"],"jackofalltrades-light":["#00ec66","#edfaf3","light"],"mystakebt-dark":["#1b1b22","#1b1b22","dark"],"mystakebt-light":["#00aaeb","#edf6fa","light"],"donbt-dark":["#191919","#030303","dark"],"donbt-light":["#ffc22e","#faf6ed","light"],"kasino-dark":["#1b1c20","#0c0d0f","dark"],"kasino-light":["#ffba12","#faf6ed","light"],"indie-dark":["#1a1a1a","#1a1a1a","dark"],"indie-light":["#d1ae52","#faf6ed","light"]}[k];if(c){document.getElementById("boot-bg").textContent="html,body{background:"+c[1]+";color-scheme:"+c[2]+"}";var m=document.createElement("meta");m.name="theme-color";m.content=b.primary||c[0];document.head.appendChild(m)}if(b&&b.favicon_url){var l=document.querySelector("link[rel=icon]");l.removeAttribute("type");l.href=b.favicon_url}}catch(e){}</script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+
+    <title>Indie77 Admin</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+# Client APKs (Indie look): builds the player and admin apps, signs them with the client's release key and
+# uploads them with an update.json manifest to the client's own update storage (S3 bucket in the client's AWS
+# account, behind CloudFront, folder <CLIENT_FOLDER>/). Installed apps read <CDN>/<CLIENT_FOLDER>/update.json and
+# update themselves from inside the app (AppUpdate.jsx):
+#   - the site as a live update (web/<code>/<role>.json lists its files, each stored once under
+#     web/f/<sha256>; phones fetch only files they lack and reload on the new version), or
+#   - a new APK, installed in the app, only when the APK's native part changed (apps.<apk>.native.since).
+#
+# Built from this repo: updated-frontend, updated-admin and their Android wrappers. Runs on every push to
+# main that touches them, or from the Actions tab ("Run workflow").
+#
+# NOT SET UP YET: the env block below still has SET_ME values (AWS account, CloudFront). The
+# "Check settings" step stops the run until they are filled in (LAUNCH-PREP.md at the repo root).
+#
+# Needs, in Settings → Secrets and variables → Actions → Secrets:
+#   CLIENT_KEYSTORE_BASE64     the release keystore, base64 (signing-keys/<code>/github-secret-CLIENT_KEYSTORE_BASE64.txt)
+#   CLIENT_KEYSTORE_PASSWORD   its password (signing-keys/<code>/github-secret-CLIENT_KEYSTORE_PASSWORD.txt; key password is the same)
+# No AWS keys: the job signs in as an IAM role in the client's account through GitHub's OIDC token. The role
+# trusts only this repo's main branch (both GitHub "sub" forms: repo:<owner>/<repo>:ref:refs/heads/main and
+# repo:<owner>@<owner id>/<repo>@<repo id>:ref:refs/heads/main) and may only write <bucket>/<CLIENT_FOLDER>/* and
+# refresh the distribution.
+name: Client APKs
+
+on:
+  push:
+    branches: [main]
+    paths: ["updated-frontend/**", "updated-admin/**", "updated-app/**", "updated-admin-app/**", "app-plugins/**", "brand/**", ".github/workflows/apk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  API_ORIGIN: https://api.indie.club
+  AWS_REGION: eu-west-2
+  UPDATE_BUCKET: indie-app-updates-SET_ME_ACCOUNT
+  UPDATE_CDN: https://SET_ME_DISTRIBUTION.cloudfront.net
+  CLOUDFRONT_DISTRIBUTION_ID: SET_ME_DISTRIBUTION_ID
+  AWS_ROLE: arn:aws:iam::SET_ME_ACCOUNT:role/github-indie-app-updates
+  CLIENT_FOLDER: indie
+  KEY_ALIAS: indie
+
+concurrency:
+  group: client-apk
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.v.outputs.code }}
+      name: ${{ steps.v.outputs.name }}
+    steps:
+      - id: v
+        # One version for both apps. versionCode = minutes since 1970, so it always grows
+        # (local test builds use the same clock); the name is India time.
+        run: |
+          echo "code=$(( $(date +%s) / 60 ))" >> "$GITHUB_OUTPUT"
+          echo "name=$(TZ=Asia/Kolkata date +%Y.%m.%d-%H%M)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - role: player
+            dir: updated-app
+          - role: admin
+            dir: updated-admin-app
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check settings
+        env:
+          KEYSTORE: ${{ secrets.CLIENT_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.CLIENT_KEYSTORE_PASSWORD }}
+        run: |
+          for v in "$API_ORIGIN" "$UPDATE_BUCKET" "$UPDATE_CDN" "$CLOUDFRONT_DISTRIBUTION_ID" "$AWS_ROLE" "$CLIENT_FOLDER" "$KEY_ALIAS"; do
+            case "$v" in *SET_ME*) echo "::error::The client isn't set up yet: fill in the SET_ME values in the env block of .github/workflows/apk.yml (LAUNCH-PREP.md)"; exit 1;; esac
+          done
+          missing=""
+          [ -n "$KEYSTORE" ] || missing="$missing CLIENT_KEYSTORE_BASE64"
+          [ -n "$PASS" ] || missing="$missing CLIENT_KEYSTORE_PASSWORD"
+          if [ -n "$missing" ]; then echo "::error::Missing:$missing (see the top of .github/workflows/apk.yml)"; exit 1; fi
+
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      # The runner already has the Android SDK; the action's default package list asks for the
+      # retired "tools" package, which now fails, so only platform-tools is requested.
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Build and sign the ${{ matrix.role }} APK
+        working-directory: ${{ matrix.dir }}
+        env:
+          LOGO_API_ORIGIN: ${{ env.API_ORIGIN }}
+          # Where this build looks for newer versions (AppUpdate.jsx).
+          UPDATE_FEED: ${{ env.UPDATE_CDN }}/${{ env.CLIENT_FOLDER }}/update.json
+          VERSION_CODE: ${{ needs.version.outputs.code }}
+          VERSION_NAME: ${{ needs.version.outputs.name }}
+          KEYSTORE_BASE64: ${{ secrets.CLIENT_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.CLIENT_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ env.KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.CLIENT_KEYSTORE_PASSWORD }}
+        run: |
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          # Pasted secrets can pick up spaces or line breaks; neither value can contain them.
+          export ANDROID_KEYSTORE_PASSWORD="$(printf %s "$ANDROID_KEYSTORE_PASSWORD" | tr -d ' \t\r\n')"
+          export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          printf %s "$KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 -d > "$ANDROID_KEYSTORE_FILE"
+          if ! keytool -list -keystore "$ANDROID_KEYSTORE_FILE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::CLIENT_KEYSTORE_PASSWORD does not open the key in CLIENT_KEYSTORE_BASE64 (alias $ANDROID_KEY_ALIAS). Copy both again from signing-keys/<code>/github-secret-*.txt"
+            exit 1
+          fi
+          npm ci --no-audit --no-fund --loglevel error
+          npm run build
+          rm -f "$ANDROID_KEYSTORE_FILE"
+
+      # The APK, and the same site as a live update (dist/web, from scripts/web-release.js).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.role }}
+          path: ${{ matrix.dir }}/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: apks, merge-multiple: true }
+      - name: Lay out the update folder
+        # out/<code>/<apk>, out/web/<code>/<role>.json, out/web/f/<sha256> (only files not published
+        # before) and out/update.json, which the apps read (app.env UPDATE_FEED). update.json is
+        # uploaded last, so phones never see a version whose files are missing.
+        env:
+          CODE: ${{ needs.version.outputs.code }}
+          NAME: ${{ needs.version.outputs.name }}
+          CDN: ${{ env.UPDATE_CDN }}
+        run: |
+          mkdir -p "out/$CODE" "out/web/$CODE" out/web/f
+          cp apks/*.apk "out/$CODE/"
+          (cd "out/$CODE" && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, urllib.request
+          code, name, cdn = int(os.environ["CODE"]), os.environ["NAME"], os.environ["CDN"].rstrip("/")
+          def get(path):
+              try:
+                  with urllib.request.urlopen(f"{cdn}/{os.environ['CLIENT_FOLDER']}/{path}", timeout=30) as r:
+                      return json.load(r)
+              except Exception as e:
+                  print(f"(no {path}: {e})")
+                  return None
+          prev = get("update.json") or {}
+          # Files already in storage: those of the versions the previous manifest points at.
+          known = set()
+          for app in (prev.get("apps") or {}).values():
+              listing = get(app["web"]["path"]) if app.get("web") else None
+              known.update(h for _, h, _ in (listing or {}).get("files", []))
+          files, apps = {}, {}
+          src = pathlib.Path("apks")
+          for apk in sorted(src.glob("*.apk")):
+              role = apk.stem.rsplit("-", 1)[-1]
+              files[apk.name] = {"path": f"{code}/{apk.name}", "size": apk.stat().st_size,
+                                 "sha256": hashlib.sha256(apk.read_bytes()).hexdigest()}
+              web = json.loads((src / "web" / f"{role}.json").read_text())
+              assert web["code"] == code, (web["code"], code)
+              shutil.copy(src / "web" / f"{role}.json", f"out/web/{code}/{role}.json")
+              # A phone whose APK is older than "since" can't run this site: it gets the new APK.
+              before = (prev.get("apps") or {}).get(apk.name, {}).get("native", {})
+              since = before["since"] if before.get("fingerprint") == web["native"] and before.get("since") else code
+              apps[apk.name] = {"native": {"fingerprint": web["native"], "since": since},
+                                "web": {"code": code, "name": name, "path": f"web/{code}/{role}.json", "size": web["size"]}}
+              print(f"{apk.name}: native {'unchanged since ' + str(since) if since != code else 'changed: phones get this APK'}")
+          new = 0
+          for f in (src / "web" / "f").iterdir():
+              if f.name not in known:
+                  shutil.copy(f, f"out/web/f/{f.name}")
+                  new += 1
+          print(f"site files to upload: {new} (already stored: {len(known)})")
+          manifest = {"code": code, "name": name, "files": files, "apps": apps}
+          pathlib.Path("out/update.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          print(json.dumps(manifest, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: update-folder
+          path: out
+          retention-days: 7
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Publish to S3 (files first, update.json last) and refresh CloudFront
+        env:
+          BUCKET: ${{ env.UPDATE_BUCKET }}
+          DIST: ${{ env.CLOUDFRONT_DISTRIBUTION_ID }}
+          CDN: ${{ env.UPDATE_CDN }}
+          F: ${{ env.CLIENT_FOLDER }}
+          CODE: ${{ needs.version.outputs.code }}
+        run: |
+          set -euo pipefail
+          # A version's files never change: cache them for good. Site files first (named by their
+          # SHA-256, so never overwritten with anything else), then the lists, then the APKs.
+          if [ -n "$(ls out/web/f)" ]; then
+            aws s3 cp out/web/f/ "s3://$BUCKET/$F/web/f/" --recursive --only-show-errors \
+              --content-type application/octet-stream --cache-control "public, max-age=31536000, immutable"
+          fi
+          aws s3 cp "out/web/$CODE/" "s3://$BUCKET/$F/web/$CODE/" --recursive \
+            --content-type application/json --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp "out/$CODE/" "s3://$BUCKET/$F/$CODE/" --recursive --exclude "*" --include "*.apk" \
+            --content-type application/vnd.android.package-archive --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp "out/$CODE/SHA256SUMS.txt" "s3://$BUCKET/$F/$CODE/SHA256SUMS.txt" \
+            --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=31536000, immutable"
+          # The share links given to players (<CDN>/<folder>/<domain>-<role>.apk) always hold the newest APK:
+          # copied inside S3 from the version just uploaded (the role needs GetObject + PutObject on <folder>/*).
+          for apk in $(cd "out/$CODE" && ls *.apk); do
+            aws s3 cp "s3://$BUCKET/$F/$CODE/$apk" "s3://$BUCKET/$F/$apk" --metadata-directive REPLACE \
+              --content-type application/vnd.android.package-archive --cache-control "public, max-age=60"
+          done
+          # Only now point the apps at it. Short cache (60 s); CloudFront is told to drop its copy when DIST is set.
+          aws s3 cp out/update.json "s3://$BUCKET/$F/update.json" \
+            --content-type application/json --cache-control "public, max-age=60"
+          if [ -n "$DIST" ]; then aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/$F/update.json" "/$F/*.apk" >/dev/null; else sleep 45; fi
+          # Check what phones will see.
+          sleep 20
+          for f in update.json $(cd "out/$CODE" && ls *.apk) $CODE/$(ls out/$CODE | grep player.apk) web/$CODE/player.json; do
+            curl -fsS -I -o /dev/null -w "%{http_code} $f\n" "$CDN/$F/$f"
+          done
+          echo "Published $F $CODE: $CDN/$F/update.json"

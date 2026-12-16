@@ -1,0 +1,59 @@
+const { makeSlot } = require("../slot-kit");
+const { LINES_5X4, strips } = require("../slot-layout");
+
+// Static Ward: five reels of four rows, twenty lines in a mad inventor's laboratory. The Tesla
+// coil is wild on reels 2 to 4. Three, four or five brain jars award 8, 10 or 12 free spins on
+// reels with more coils, where a coil's win pays double. Six or more fuses start Hold & Win
+// with jackpots. The feature can be bought.
+const BASE = [["H1", 3], ["H2", 4], ["H3", 4], ["H4", 5], ["L1", 6], ["L2", 6], ["L3", 7], ["L4", 7]];
+
+module.exports = makeSlot({
+  key: "staticward",
+  name: "Static Ward",
+  rows: 4,
+  symbols: [
+    { id: "H1", name: "Mad inventor" },
+    { id: "H2", name: "Robot" },
+    { id: "H3", name: "Light bulb" },
+    { id: "H4", name: "Gears" },
+    { id: "L1", name: "Syringe" },
+    { id: "L2", name: "Pill cup" },
+    { id: "L3", name: "Scalpel" },
+    { id: "L4", name: "Teddy bear" },
+    { id: "W", name: "Tesla coil" },
+    { id: "S", name: "Brain jar" },
+    { id: "C", name: "Fuse" },
+  ],
+  reels: strips(9141, [...BASE, ["W", 2], ["S", 1], ["S", 1, 1, [2]], ["C", 1, 2], ["C", 2, 1]], { W: [1, 2, 3] }),
+  lines: LINES_5X4,
+  pays: {
+    H1: { 3: 2, 4: 5, 5: 15 },
+    H2: { 3: 1.5, 4: 4, 5: 12 },
+    H3: { 3: 1.2, 4: 3, 5: 10 },
+    H4: { 3: 1, 4: 2.5, 5: 8 },
+    L1: { 3: 0.5, 4: 1.2, 5: 4 },
+    L2: { 3: 0.5, 4: 1.2, 5: 4 },
+    L3: { 3: 0.4, 4: 1, 5: 3 },
+    L4: { 3: 0.4, 4: 1, 5: 3 },
+  },
+  wild: { id: "W", multiplier: 1 },
+  scatter: { id: "S", need: 3, free: { spins: { 3: 8, 4: 10, 5: 12 }, multiplier: 1, wildMultiplier: 2, reels: strips(9142, [...BASE, ["W", 5]], { W: [1, 2, 3] }) } },
+  coin: {
+    id: "C",
+    need: 6,
+    respins: 3,
+    chance: 0.035,
+    grand: 100,
+    values: [
+      { v: 0.2, w: 34 },
+      { v: 0.5, w: 28 },
+      { v: 1, w: 16 },
+      { v: 1.5, w: 10 },
+      { v: 2.5, w: 6 },
+      { v: 5, w: 3, tag: "mini" },
+      { v: 10, w: 2, tag: "minor" },
+      { v: 25, w: 1, tag: "major" },
+    ],
+  },
+  buy: "coin",
+});

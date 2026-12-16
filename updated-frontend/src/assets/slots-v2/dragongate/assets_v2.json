@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "game": "dragongate",
+  "symbols": {
+    "sheet": "symbols.webp",
+    "cell": 320,
+    "cols": 3,
+    "rows": 3,
+    "frames": {
+      "W": [
+        0,
+        0
+      ],
+      "pearl": [
+        1,
+        0
+      ],
+      "gong": [
+        2,
+        0
+      ],
+      "peach": [
+        0,
+        1
+      ],
+      "crk": [
+        1,
+        1
+      ],
+      "knot": [
+        2,
+        1
+      ],
+      "fan": [
+        0,
+        2
+      ],
+      "cash": [
+        1,
+        2
+      ]
+    }
+  }
+}

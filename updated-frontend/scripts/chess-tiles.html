@@ -1,0 +1,207 @@
+<!doctype html>
+<!--
+  Lobby tiles (666 x 900) for the chess games and the Chess category icon
+  (256 x 256), drawn in HTML/SVG with the site's own piece set.
+  scripts/render-chess-tiles.sh screenshots them into src/assets/lobby.
+  Open by hand: scripts/chess-tiles.html?game=atomic (or ?icon=1).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chess tile</title>
+    <style>
+      @font-face {
+        font-family: "Lilita One";
+        src: url(../public/fonts/2d81a5052a7dace3.woff2) format("woff2");
+      }
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+      #tile {
+        position: relative;
+        width: 666px;
+        height: 900px;
+        overflow: hidden;
+        background: radial-gradient(90% 60% at 50% 22%, var(--hi), transparent 70%), linear-gradient(180deg, var(--bg1), var(--bg2) 75%);
+      }
+      .frame {
+        position: absolute;
+        inset: 16px;
+        border-radius: 34px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+      }
+      .art {
+        position: absolute;
+        inset: 70px 40px 330px;
+      }
+      .shade {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 360px;
+        background: linear-gradient(180deg, transparent, rgba(5, 4, 3, 0.55) 55%, rgba(5, 4, 3, 0.85));
+      }
+      .label {
+        position: absolute;
+        left: 50%;
+        bottom: 255px;
+        transform: translateX(-50%);
+        padding: 7px 22px;
+        border-radius: 999px;
+        background: var(--pill);
+        color: #1b1208;
+        font: 800 22px/1 "Helvetica Neue", Arial, sans-serif;
+        letter-spacing: 0.18em;
+      }
+      .title {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        bottom: 70px;
+        text-align: center;
+        color: #fff;
+        font: 400 var(--size, 118px) / 0.92 "Lilita One", sans-serif;
+        text-transform: uppercase;
+        text-shadow: 0 0 22px var(--glow), 0 0 4px rgba(255, 255, 255, 0.6);
+      }
+      svg.piece path,
+      svg.piece circle {
+        stroke-linejoin: round;
+      }
+      #icon {
+        width: 256px;
+        height: 256px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // The site's pieces (src/features/games/chess/ChessPiece.jsx).
+      const BASE = "M11 38.5h23a1.5 1.5 0 0 1 1.5 1.5v1.5h-26V40a1.5 1.5 0 0 1 1.5-1.5z";
+      const COLLAR = (y, w = 14) => `M${22.5 - w / 2} ${y}h${w}v2.6h-${w}z`;
+      const P = (d) => `<path d="${d}"/>`;
+      const Cc = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+      const SHAPES = {
+        p: Cc(22.5, 13, 5.2) + P(COLLAR(18.6, 10)) + P("M17 38.5c0-6.5 2.3-11.6 5.5-17.3 3.2 5.7 5.5 10.8 5.5 17.3z") + P(BASE),
+        r: P("M12 8.5h4.4v3.6h3.4V8.5h5.4v3.6h3.4V8.5H33v8.2H12z") + P("M14.6 16.7h15.8l-1.2 17H15.8z") + P("M12.5 33.7h20l1.3 4.8H11.2z") + P(BASE),
+        n: P("M14 38.5c-.4-5.4 1.3-9.6 4.6-13.1-2.6-.3-5.4.7-7.4 2.3-1.6-1-1.9-3.3-.6-5.2 2.4-3.6 5.7-6.4 8.4-9.9l.9-4.6 2.9 3.4c6.7.9 11.4 6.6 11.8 15.7.2 4.5-.3 8.8-1.1 11.4z") + `<circle cx="19.6" cy="16.2" r="1.3" class="eye"/>` + P(BASE),
+        b: Cc(22.5, 6.6, 2.4) + P("M22.5 9.2c5.4 4.3 8 9.3 6.6 14.8-.6 2.4-2.3 4.4-4.2 5.4h-4.8c-1.9-1-3.6-3-4.2-5.4-1.4-5.5 1.2-10.5 6.6-14.8z") + `<path d="M24.8 13.6l-4.6 6.3" class="line"/>` + P(COLLAR(29.4)) + P("M17.2 32h10.6l2.4 6.5H14.8z") + P(BASE),
+        q: [9.5, 16, 22.5, 29, 35.5].map((x, i) => Cc(x, [12, 9.6, 8.4, 9.6, 12][i], 2.2)).join("") + P("M10.4 14.4l3.4 14h17.4l3.4-14-6 8.6-2-10.8-4.1 10.6-4.1-10.6-2 10.8z") + P(COLLAR(28.4, 18)) + P("M14.6 31h15.8l2.6 7.5H12z") + P(BASE),
+        k: P("M21.1 3.5h2.8v3.6h3.4v2.8h-3.4v4.3h-2.8V9.9h-3.4V7.1h3.4z") + P("M22.5 14.4c2.4 0 4.6 1.1 5.4 3.2 3.8-2.4 8.6-.4 8.7 4 .1 3.7-3.1 6.2-5.6 6.8H14c-2.5-.6-5.7-3.1-5.6-6.8.1-4.4 4.9-6.4 8.7-4 .8-2.1 3-3.2 5.4-3.2z") + P(COLLAR(28.4, 17)) + P("M15 31h15l2.6 7.5H12.4z") + P(BASE),
+      };
+      const piece = (k, white, x, y, size, rot = 0) => {
+        const fill = white ? "#fbf6ea" : "#2a211b";
+        const stroke = white ? "#2b1d12" : "#e9dcc5";
+        const inner = SHAPES[k].replace(/class="eye"/, `fill="${stroke}" stroke="none"`).replace(/class="line"/, `fill="none" stroke="${stroke}" stroke-width="1.6"`);
+        return `<svg class="piece" viewBox="0 0 45 45" style="position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;transform:rotate(${rot}deg);filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))"><g fill="${fill}" stroke="${stroke}" stroke-width="1.3">${inner}</g></svg>`;
+      };
+      const squares = (x, y, n, m, size, opts = {}) => {
+        let out = "";
+        for (let r = 0; r < m; r += 1)
+          for (let f = 0; f < n; f += 1) {
+            const light = (f + r) % 2 === 0;
+            const hot = opts.hot?.(f, r);
+            out += `<div style="position:absolute;left:${x + f * size}px;top:${y + r * size}px;width:${size}px;height:${size}px;background:${hot ? (light ? "#f6d77f" : "#d79c45") : light ? "#ead9b8" : "#a4764e"}"></div>`;
+          }
+        return `<div style="position:absolute;inset:0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))">${out}</div>`;
+      };
+
+      const GAMES = {
+        chess: {
+          title: "Chess",
+          label: "CLASSIC",
+          colors: ["#7a4b25", "#1c1009", "rgba(255,196,120,.55)", "#ffd9a0", "rgba(255,170,80,.9)"],
+          art: () => squares(97, 90, 4, 4, 98) + piece("k", true, 150, 40, 210) + piece("q", false, 330, 120, 190),
+        },
+        chess960: {
+          title: "Chess 960",
+          label: "FISCHER RANDOM",
+          colors: ["#4b2a7a", "#140a24", "rgba(180,130,255,.5)", "#dcc8ff", "rgba(170,120,255,.9)"],
+          art: () => squares(45, 280, 8, 1, 72) + ["r", "b", "n", "k", "q", "n", "b", "r"].sort(() => 0.5 - 0.42).map((k, i) => piece(k, true, 40 + i * 72, 200 - (i % 2) * 40, 82, (i - 3.5) * 4)).join(""),
+        },
+        threecheck: {
+          title: "Three Check",
+          label: "VARIANT",
+          colors: ["#8c1d2a", "#1d0609", "rgba(255,110,120,.5)", "#ffc9cf", "rgba(255,90,100,.9)"],
+          art: () =>
+            piece("k", false, 180, 40, 230) +
+            ["+1", "+2", "+3"].map((t, i) => `<div style="position:absolute;left:${70 + i * 170}px;top:330px;width:120px;height:120px;border-radius:50%;background:#e8343f;color:#fff;font:400 64px/120px 'Lilita One';text-align:center;box-shadow:0 10px 20px rgba(0,0,0,.5)">${t}</div>`).join(""),
+          size: "104px",
+        },
+        kingofthehill: {
+          title: "King of the Hill",
+          label: "VARIANT",
+          colors: ["#2f6b2b", "#08160a", "rgba(150,230,120,.5)", "#d6f6c6", "rgba(130,230,90,.9)"],
+          art: () => squares(97, 90, 4, 4, 98, { hot: (f, r) => (f === 1 || f === 2) && (r === 1 || r === 2) }) + piece("k", true, 185, 95, 200),
+          size: "96px",
+        },
+        atomic: {
+          title: "Atomic",
+          label: "VARIANT",
+          colors: ["#a34512", "#1c0903", "rgba(255,170,60,.75)", "#ffd8a8", "rgba(255,140,40,.95)"],
+          art: () =>
+            `<svg viewBox="-100 -100 200 200" style="position:absolute;left:83px;top:40px;width:420px;height:420px"><polygon fill="#ffcf3f" stroke="#ff6a00" stroke-width="5" points="${Array.from({ length: 24 }, (_, i) => {
+              const r = i % 2 ? 48 : 96;
+              const a = (i / 24) * Math.PI * 2;
+              return `${Math.cos(a) * r},${Math.sin(a) * r}`;
+            }).join(" ")}"/></svg>` +
+            piece("k", false, 200, 120, 190, -18) +
+            piece("n", true, 40, 60, 120, -40) +
+            piece("b", false, 440, 70, 110, 35) +
+            piece("p", true, 450, 300, 90, 20),
+        },
+        crazyhouse: {
+          title: "Crazy house",
+          label: "VARIANT",
+          colors: ["#0f6a6a", "#031616", "rgba(90,230,220,.5)", "#c4f5f0", "rgba(60,220,210,.9)"],
+          art: () =>
+            squares(97, 230, 4, 2, 98) +
+            piece("n", true, 230, 10, 170) +
+            `<svg viewBox="0 0 40 60" style="position:absolute;left:285px;top:175px;width:60px;height:80px"><path d="M14 0h12v36h12L20 60 2 36h12z" fill="#fff" opacity=".9"/></svg>` +
+            piece("q", false, 60, 60, 120, -12) +
+            piece("r", false, 430, 70, 110, 12),
+          size: "104px",
+        },
+        antichess: {
+          title: "Anti chess",
+          label: "LOSE TO WIN",
+          colors: ["#3c4656", "#0b0e13", "rgba(170,190,230,.45)", "#dbe3f2", "rgba(150,180,240,.9)"],
+          art: () => piece("k", true, 180, 230, 220, 180) + piece("q", false, 60, 40, 150, -25) + piece("p", false, 400, 60, 130, 30),
+          size: "108px",
+        },
+        horde: {
+          title: "Horde",
+          label: "VARIANT",
+          colors: ["#4a5a17", "#0f1404", "rgba(210,230,120,.45)", "#eaf3c2", "rgba(200,230,90,.9)"],
+          art: () =>
+            piece("k", false, 230, 0, 130) +
+            Array.from({ length: 15 }, (_, i) => piece("p", true, 30 + (i % 5) * 110, 150 + Math.floor(i / 5) * 95, 105)).join(""),
+        },
+        racingkings: {
+          title: "Racing Kings",
+          label: "VARIANT",
+          colors: ["#14508f", "#040e1a", "rgba(110,180,255,.5)", "#cfe5ff", "rgba(90,170,255,.9)"],
+          art: () =>
+            `<div style="position:absolute;left:40px;right:40px;top:0;height:60px;background:repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0/30px 30px;border-radius:8px;box-shadow:0 8px 16px rgba(0,0,0,.5)"></div>` +
+            piece("k", true, 90, 110, 200, -8) +
+            piece("k", false, 310, 150, 200, 8),
+          size: "104px",
+        },
+      };
+
+      const params = new URLSearchParams(location.search);
+      const root = document.getElementById("root");
+      if (params.get("icon")) {
+        root.innerHTML = `<div id="icon"><svg viewBox="0 0 256 256" width="256" height="256"><defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#4a2a12"/></radialGradient></defs><circle cx="128" cy="128" r="118" fill="url(#g)"/></svg>${piece("n", true, 40, 34, 150)}${piece("p", false, 132, 86, 112)}</div>`;
+        root.style.position = "relative";
+      } else {
+        const g = GAMES[params.get("game")] ?? GAMES.chess;
+        const [bg1, bg2, hi, pill, glow] = g.colors;
+        root.innerHTML = `<div id="tile" style="--bg1:${bg1};--bg2:${bg2};--hi:${hi};--pill:${pill};--glow:${glow};--size:${g.size ?? "118px"}"><div class="art">${g.art()}</div><div class="shade"></div><div class="frame"></div><div class="label">${g.label}</div><div class="title">${g.title}</div></div>`;
+      }
+    </script>
+  </body>
+</html>
