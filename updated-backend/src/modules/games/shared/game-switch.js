@@ -260,7 +260,7 @@ const GAMES = [
   ...Object.values(require("../dealer/dealer.engine").GAMES).map((g) => ({ key: g.switchKey, name: g.name, group: "cards", config: g.switchKey, refundOpen: () => require("../dealer/dealer.engine").refundAll(g.key) })),
   { key: "blackjacktable", name: "Blackjack Table", group: "multiplayer", config: "blackjacktable", refundOpen: () => require("../board/blackjack.engine").refundAll() },
   { key: "chemmy", name: "Chemin de fer", group: "multiplayer", config: "chemmy", refundOpen: () => require("../board/chemmy.engine").refundAll() },
-  legacy("seven-up-down", "7 Up 7 Down", "lottery", "seven-up-down", "number"),
+  legacy("seven-up-down", "7 Up 7 Down (rounds)", "lottery", "seven-up-down", "number"),
   legacy("car-roulette", "Car Roulette", "roulette", "car-roulette", "number"),
   legacy("zoo-roulette", "Zoo Roulette", "roulette", "zoo-roulette", "number"),
   legacy("roulette", "Number Roulette", "roulette", "number-roulette", "declared"),

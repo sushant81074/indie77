@@ -142,7 +142,9 @@ const createApp = () => {
   // Uploaded images and card art are loaded by front ends on other origins.
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   // x-access-token: a renewed token for the apps (they run on other origins).
-  app.use(cors({ origin: config.corsOrigins, credentials: true, exposedHeaders: ["x-access-token"] }));
+  // maxAge: a browser asks permission before each signed-in call and remembers the answer for only
+  // 5 seconds unless told otherwise, which made nearly every call two trips to the server.
+  app.use(cors({ origin: config.corsOrigins, credentials: true, exposedHeaders: ["x-access-token"], maxAge: 86400 }));
   // Rate limits come after CORS so a "too many" reply still reaches the page
   // (with no CORS headers the browser shows only a network error), and CORS
   // preflights don't count: a login is one try, not two.

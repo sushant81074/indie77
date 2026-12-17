@@ -11,12 +11,11 @@ import { DataTable } from "@/shared/data-table";
 import { Panel } from "@/shared/page";
 import { Badge } from "@/ui/badge";
 import { Button } from "@/ui/button";
+import { GamePicker } from "@/ui/game-picker";
 import { Input } from "@/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/ui/tabs";
 
 const PAGE_SIZE = 20;
-const ALL_GAMES = "all";
 const KINDS = [
   ["all", "All"],
   ["bets", "Bets"],
@@ -29,13 +28,13 @@ const KINDS = [
 // `load` reads a page (an agent's view passes its own); `canVoid` shows the Void buttons.
 export function StatementTab({ playerId, load = playersApi.statement, canVoid = true }) {
   const [kind, setKind] = useState("all");
-  const [game, setGame] = useState(ALL_GAMES);
+  const [game, setGame] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [voiding, setVoiding] = useState(null);
   const queryClient = useQueryClient();
 
-  const filters = { kind, ...(game !== ALL_GAMES ? { game } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}) };
+  const filters = { kind, ...(game ? { game } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}) };
   const resetKey = JSON.stringify(filters);
   const list = usePagedQuery({
     queryKey: ["player", playerId, "statement", resetKey],
@@ -60,19 +59,7 @@ export function StatementTab({ playerId, load = playersApi.statement, canVoid = 
               ))}
             </TabsList>
           </Tabs>
-          <Select value={game} onValueChange={setGame}>
-            <SelectTrigger className="h-9 w-44">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL_GAMES}>All games</SelectItem>
-              {games.map((g) => (
-                <SelectItem key={g.key} value={g.key}>
-                  {g.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <GamePicker games={games} value={game} onChange={setGame} className="w-44" />
           <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="h-9 w-[9.5rem]" aria-label="From" />
           <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="h-9 w-[9.5rem]" aria-label="To" />
         </div>

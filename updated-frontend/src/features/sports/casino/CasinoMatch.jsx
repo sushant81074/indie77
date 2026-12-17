@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { EmptyState } from "@/ui/empty-state";
 import { isPicked, useSlip } from "@/stores/slip-store";
 
+import { MatchScorecard } from "../MatchScorecard";
 import { MyBets } from "../SportsPage";
 import { hasScore, marketFlag, priceText, reasonText, sizeText, stakeRangeText } from "../labels";
 import { layoutMarkets } from "../market-groups";
@@ -268,6 +269,7 @@ export function CasinoMatch({ fixture, markets, stakes, arrivedWith }) {
     <div className="flex items-start gap-3 pb-24 lg:pb-4">
       <div className="min-w-0 flex-1 space-y-3">
         <Head fixture={fixture} book={book} />
+        <MatchScorecard fixture={fixture} />
         {kinds.length > 2 && (
           <nav aria-label="Markets" className={cn("flex gap-1 overflow-x-auto", book.kind !== "b" && book.kind !== "pm" && cn("bg-sk-panel px-2", book.card), book.kind === "pm" && "bg-sk-panel p-1.5")}>
             {kinds.map(([key, label]) => (

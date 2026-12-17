@@ -80,17 +80,39 @@ function Matches() {
   );
 }
 
+const isOpenBet = (bet) => bet.status === "PENDING" || bet.status === "ACCEPTED";
+
+/**
+ * The player's bets. On a match page (`fixtureId`): that match's bets, then the open ones on other
+ * matches under their own heading, so a bet that is running never seems to be missing.
+ */
 export function MyBets({ fixtureId, emptyText = "Your sports bets appear here." }) {
   const { bets } = useMyBets();
   if (!bets) return <Skeleton className="h-24 rounded-xl" />;
   const shown = fixtureId ? bets.filter((b) => b.fixtureId === fixtureId) : bets;
-  if (shown.length === 0) return <p className="px-4 py-6 text-center text-sm text-muted-foreground">{emptyText}</p>;
+  const elsewhere = fixtureId ? bets.filter((b) => b.fixtureId !== fixtureId && isOpenBet(b)) : [];
   return (
-    <ul className="divide-y divide-border">
-      {shown.map((bet) => (
-        <BetRow key={bet.id} bet={bet} showFixture={!fixtureId} />
-      ))}
-    </ul>
+    <>
+      {shown.length === 0 ? (
+        <p className={cn("px-4 text-center text-sm text-muted-foreground", elsewhere.length ? "py-3" : "py-6")}>{elsewhere.length ? "No bets on this match yet." : emptyText}</p>
+      ) : (
+        <ul className="divide-y divide-border">
+          {shown.map((bet) => (
+            <BetRow key={bet.id} bet={bet} showFixture={!fixtureId} />
+          ))}
+        </ul>
+      )}
+      {elsewhere.length > 0 && (
+        <>
+          <h3 className="border-y bg-muted px-2 py-1 text-xs font-bold text-foreground">Open bets on other matches ({elsewhere.length})</h3>
+          <ul className="divide-y divide-border">
+            {elsewhere.map((bet) => (
+              <BetRow key={bet.id} bet={bet} showFixture />
+            ))}
+          </ul>
+        </>
+      )}
+    </>
   );
 }
 

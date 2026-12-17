@@ -57,7 +57,7 @@ const updateCommissionSetting = async (req, res) => {
 const commissionSettings = async (req, res) => {
   const { commissionProcess } = req.query;
   const data = await CommissionSetting.find(commissionProcess ? { commissionProcess } : {});
-  if (data.length === 0) return res.status(StatusCodes.NOT_FOUND).json({ status: false, message: "Commission setting(s) not found" });
+  // None saved yet is a normal answer (an empty list), not an error.
   res.status(StatusCodes.OK).json({ status: true, message: "Commission setting(s) fetched successfully", data });
 };
 

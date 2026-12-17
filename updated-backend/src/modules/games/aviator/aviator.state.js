@@ -103,6 +103,36 @@ const openNextRound = async () => {
   await AviatorRound.create({ gameId });
   broadcast("aviator", "initialGame", { status: true, data: publicGame(game) });
 };
+// A new client's database has no round yet, and every other step only moves an
+// existing round on: without this one Aviator never starts (11xbet, the
+// ReddyAnna77 group and Saffron, until 16 Dec 2026).
+let openingFirst = false;
+const openFirstRound = async () => {
+  if (openingFirst) return;
+  openingFirst = true;
+  try {
+    if (await AviatorPlay.exists({})) return;
+    const last = await AviatorRound.findOne().sort({ gameId: -1 }).select("gameId").lean();
+    const gameId = (Number(last?.gameId) || 0) + 1;
+    const endRange = Math.min(MAX_FAIR_CRASH, crashPoint((await configOf("fair-aviator")).rtp));
+    await setKey(KEYS.gameId, gameId);
+    await setKey(KEYS.endRange, endRange);
+    await setKey(KEYS.manualTarget, "");
+    await setKey(KEYS.manualFor, "");
+    await setKey(KEYS.cashoutAllowed, false);
+    await setKey(KEYS.flewAway, false);
+    await setKey(KEYS.multiplier, 1);
+    await setKey(KEYS.stage, "waiting");
+    await AviatorRound.create({ gameId });
+    // Last: from here on the game exists, and the next tick takes it over.
+    const game = await AviatorPlay.create({ gameId, gameStage: "waiting", gameTime: new Date(), gameFlyRange: endRange });
+    console.log(`Aviator: no round in the database, opened round ${gameId}.`);
+    broadcast("aviator", "initialGame", { status: true, data: publicGame(game) });
+  } finally {
+    openingFirst = false;
+  }
+};
+
 // The next round opens a few seconds after a crash. A failure (the database
 // briefly unreachable, say) retries instead of leaving the game stuck.
 let nextRoundPending = false;
@@ -283,7 +313,7 @@ const windowTarget = ({ flyRange }) => {
 // if a crash wasn't followed by one.
 const cronTick = async () => {
   const game = await AviatorPlay.findOne();
-  if (!game) return;
+  if (!game) return openFirstRound();
   if (game.gameStage === "play") {
     const stage = await getKey(KEYS.stage);
     if (stage === "play" && (!flying || Date.now() - lastTickAt > STALL_MS)) {

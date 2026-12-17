@@ -7,6 +7,7 @@ const wallet = require("../../services/wallet.service");
 const { banPlayer, unbanPlayer, validateBan } = require("../../services/ban.service");
 const BanLog = require("../../models/ban-log.model");
 const { betsOf, statementOf, gamesOf } = require("../../services/statement.service");
+const { allGames } = require("../../services/bets.service");
 const { previewVoid, voidPlayersBet } = require("../../services/bet-void.service");
 const WinGoBetting = require("../../models/games/win-go/betting.model");
 const { managerOf } = require("../../services/agent-commission.service");
@@ -199,8 +200,7 @@ const voidBet = async (req, res) => {
 // Every player's bets, one row each (the "Bets & voids" page).
 const allBets = async (req, res) => {
   const data = await betsOf(req.query);
-  const { GAMES } = require("../games/shared/game-switch");
-  res.status(StatusCodes.OK).json({ status: true, ...data, games: GAMES.map((g) => ({ key: g.key, name: g.name })).sort((a, b) => a.name.localeCompare(b.name)) });
+  res.status(StatusCodes.OK).json({ status: true, ...data, games: allGames() });
 };
 
 // The panel's agents, for picking one (players list filter, assigning a player).

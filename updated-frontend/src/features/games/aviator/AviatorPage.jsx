@@ -30,7 +30,7 @@ export default function AviatorPage() {
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
       {/* One card holds the history, the flight and both bet slips, as in the other crash games. */}
-      <div className="min-w-0 rounded-[26px] bg-gradient-to-br from-[#e5261a] via-white/20 to-[#7a0d0a] p-[2px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.85)]">
+      <div data-game-card className="min-w-0 rounded-[26px] bg-gradient-to-br from-[#e5261a] via-white/20 to-[#7a0d0a] p-[2px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.85)]">
         <div className="space-y-2 rounded-[24px] bg-[#0b0c0e] p-2 sm:space-y-3 sm:p-4">
           <div className="flex items-center justify-between gap-2">
             <h1 className="select-none font-display text-xl font-black italic tracking-tight text-[#e5261a] drop-shadow-[0_2px_0_rgba(0,0,0,.6)] sm:text-2xl">Aviator</h1>

@@ -8,7 +8,6 @@ import { describeK3Bet, diceImages, rollSummary } from "@/features/games/k3/cons
 import { WIN_GO_ROOMS, getWinGoOption, hasColourChip } from "@/features/games/win-go/constants";
 import { formatAmount, formatDate, formatDateTime } from "@/lib/format";
 import { usePagedQuery } from "@/lib/hooks/use-paged-query";
-import { StatementView } from "@/features/wallet/StatementView";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/ui/empty-state";
 import { Pager } from "@/ui/pager";
@@ -277,13 +276,13 @@ function AndarBaharHistory() {
   );
 }
 
-export const historyGames = [
-  // Every game's bets, wins and voids in one statement.
-  { id: "statement", label: "All games (statement)", Component: StatementView },
-  { id: "win-go", label: "Win Go", Component: WinGoHistory },
-  { id: "aviator", label: "Aviator", Component: AviatorHistory },
-  { id: "k3", label: "K3", Component: K3History },
-  { id: "5d", label: "5D", Component: FiveDHistory },
-  { id: "dragon-tiger", label: "Dragon Tiger", Component: DragonTigerHistory },
-  { id: "andar-bahar", label: "Andar Bahar", Component: AndarBaharHistory },
-];
+// Games with their own table (what was bet on, the result), by the backend's game key. Every other
+// game shows its entries on the statement.
+export const HISTORY_TABLES = {
+  "win-go": WinGoHistory,
+  aviator: AviatorHistory,
+  k3: K3History,
+  "five-d": FiveDHistory,
+  "dragon-tiger": DragonTigerHistory,
+  "andar-bahar": AndarBaharHistory,
+};

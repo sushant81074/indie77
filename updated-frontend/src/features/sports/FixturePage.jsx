@@ -11,6 +11,7 @@ import { Skeleton } from "@/ui/skeleton";
 import { BetSlip } from "./BetSlip";
 import { ConnectionNote, MyBets } from "./SportsPage";
 import { marketFlag, reasonText, sizeText, sportName, stakeRangeText } from "./labels";
+import { MatchScorecard } from "./MatchScorecard";
 import { LiveBadge, PriceButton, PriceFlag, Teams } from "./parts";
 import { useFixture } from "./use-sports";
 import { layoutMarkets } from "./market-groups";
@@ -300,8 +301,12 @@ export default function FixturePage() {
                 <p className="truncate text-xs text-white/70">
                   {sportName(fixture.sport)} · {fixture.competition}
                 </p>
-                <Teams fixture={fixture} large />
-                <p className="text-sm text-white/80">{fixture.scoreboard?.text ?? "Not started"}</p>
+                <MatchScorecard fixture={fixture}>
+                  <div className="space-y-1">
+                    <Teams fixture={fixture} large />
+                    <p className="text-sm text-white/80">{fixture.scoreboard?.text ?? "Not started"}</p>
+                  </div>
+                </MatchScorecard>
               </div>
             </section>
             {markets.length === 0 && <EmptyState title="No markets yet" description="Markets appear here as soon as they open." />}
@@ -330,8 +335,12 @@ export default function FixturePage() {
           </span>
           <LiveBadge fixture={fixture} />
         </div>
-        <Teams fixture={fixture} large />
-        <p className="text-sm text-muted-foreground">{fixture.scoreboard?.text ?? "Not started"}</p>
+        <MatchScorecard fixture={fixture}>
+          <div className="space-y-3">
+            <Teams fixture={fixture} large />
+            <p className="text-sm text-muted-foreground">{fixture.scoreboard?.text ?? "Not started"}</p>
+          </div>
+        </MatchScorecard>
       </section>
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">

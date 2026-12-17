@@ -6,6 +6,7 @@ import { formatDateTime } from "@/lib/format";
 import { usePagedQuery } from "@/lib/hooks/use-paged-query";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/ui/empty-state";
+import { GamePicker } from "@/ui/game-picker";
 import { Pager } from "@/ui/pager";
 import { LoadingOverlay } from "@/ui/spinner-overlay";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/ui/table";
@@ -54,11 +55,13 @@ const Money = ({ row }) =>
 
 /**
  * The player's statement: every wallet entry with its game, debit or credit,
- * the balance after it, and voided bets marked, with filters.
+ * the balance after it, and voided bets marked, with filters. A page with its own
+ * list of games passes the one picked there as `only` ("" for all of them).
  */
-export function StatementView() {
+export function StatementView({ only }) {
   const [kind, setKind] = useState("all");
-  const [game, setGame] = useState("");
+  const [picked, setPicked] = useState("");
+  const game = only ?? picked;
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const filters = { kind, ...(game ? { game } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}) };
@@ -90,19 +93,7 @@ export function StatementView() {
             </button>
           ))}
         </div>
-        <select
-          value={game}
-          onChange={(e) => setGame(e.target.value)}
-          className="h-9 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-sm sm:max-w-48 sm:flex-none"
-          aria-label="Game"
-        >
-          <option value="">All games</option>
-          {games.map((g) => (
-            <option key={g.key} value={g.key}>
-              {g.name}
-            </option>
-          ))}
-        </select>
+        {only === undefined && <GamePicker games={games} value={picked} onChange={setPicked} className="min-w-0 flex-1 basis-40 sm:w-52 sm:flex-none" />}
         <div className="flex w-full gap-2 sm:w-auto">
           <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-label="From" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-sm sm:w-36" />
           <input type="date" value={to} onChange={(e) => setTo(e.target.value)} aria-label="To" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-sm sm:w-36" />

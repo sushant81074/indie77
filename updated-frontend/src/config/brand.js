@@ -2,6 +2,7 @@ import { create } from "zustand";
 
 import { brandPalette, casinoVars } from "@/config/casino-colors";
 import { CASINO_KEYS, CASINO_LAYOUTS, CASINO_THEMES, casinoBuiltIns, isCasinoSkin } from "@/config/casino-skins";
+import { early } from "@/config/early";
 import { env } from "@/config/env";
 
 // The site's brand, loaded from the panel at start (GET /common/brand, set by the
@@ -294,13 +295,14 @@ function apply(brand, mode = shownMode(brand.theme)) {
 export const refreshBrand = () => apply(currentBrand());
 
 /**
- * Reads the brand from the panel and applies it. Waits at most `waitMs` before
- * letting the app start with what it has (the reply still applies when it comes).
+ * Reads the brand from the panel and applies it. The app starts at once with the brand built in or
+ * remembered from the last visit (the reply still applies when it comes); without either it waits
+ * for the reply, at most `waitMs`.
  */
 export function loadBrand({ waitMs = 1500 } = {}) {
   apply(currentBrand());
-  const fetched = fetch(`${env.apiBaseUrl}common/brand`, { cache: "no-cache" })
-    .then((res) => res.json())
+  const known = Boolean(PINNED?.name || remembered().name);
+  const fetched = early("common/brand")
     .then((body) => {
       if (!body?.data?.name) return;
       const brand = withBuiltIn({ ...DEFAULTS, ...body.data, logo_url: absolute(body.data.logo_url), favicon_url: absolute(body.data.favicon_url), ...PINNED });
@@ -313,5 +315,5 @@ export function loadBrand({ waitMs = 1500 } = {}) {
       apply(brand);
     })
     .catch(() => {});
-  return Promise.race([fetched, new Promise((resolve) => setTimeout(resolve, waitMs))]);
+  return known ? Promise.resolve() : Promise.race([fetched, new Promise((resolve) => setTimeout(resolve, waitMs))]);
 }

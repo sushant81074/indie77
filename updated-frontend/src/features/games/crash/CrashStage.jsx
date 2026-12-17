@@ -5,6 +5,7 @@ import { floor2, formatX } from "@/features/games/crash/crash-math";
 import { CrashRenderer } from "@/features/games/crash/stage/engine";
 import { createScene } from "@/features/games/crash/stage/scenes";
 import { useFlightSounds } from "@/features/games/crash/use-flight-sounds";
+import { useStageRoom } from "@/features/games/shared/fit-window";
 import { cn, formatINR } from "@/lib/utils";
 
 // The multiplier's colour as it climbs.
@@ -15,6 +16,8 @@ const tierColour = (m, accent) => (m >= 10 ? "#fde047" : m >= 2 ? accent : "#fff
  * countdown, live multiplier and crash shown on top.
  */
 export function CrashStage({ theme, clock, growth, bets = [], roundNo, markers, bettingSeconds = 10, compact }) {
+  const boxRef = useRef(null);
+  const room = useStageRoom(boxRef);
   const canvasRef = useRef(null);
   const rendererRef = useRef(null);
   const stateRef = useRef(null);
@@ -62,6 +65,8 @@ export function CrashStage({ theme, clock, growth, bets = [], roundNo, markers, 
 
   return (
     <div
+      ref={boxRef}
+      style={room ? { maxHeight: room } : undefined}
       className={cn(
         "relative aspect-[16/9] w-full select-none overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]",
         compact ? "max-h-[max(200px,calc(100dvh-540px))]" : "max-h-[max(210px,calc(100dvh-500px))]",

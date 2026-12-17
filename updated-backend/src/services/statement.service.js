@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const BetVoid = require("../models/bet-void.model");
 const User = require("../models/user.model");
 const WalletTransaction = require("../models/wallet-transaction.model");
-const { KINDS: BET_KINDS, gameName, loadBet, parseRef } = require("./bets.service");
+const { KINDS: BET_KINDS, allGames, gameName, loadBet, parseRef } = require("./bets.service");
 const { round2 } = require("./wallet.service");
 
 // A player's statement: every wallet entry with its game, a plain label,
@@ -149,10 +149,11 @@ const statementOf = async (userId, { page = 1, limit = 20, kind = "all", game, f
   return { rows, total, page: current, limit: size, totals: { debit: round2(sums?.debit ?? 0), credit: round2(sums?.credit ?? 0) } };
 };
 
-/** The games a player has entries for (for the statement's game filter). */
+/** Every game, for the statement's game filter; `played` marks the ones this player has entries for. */
 const gamesOf = async (userId) => {
   const keys = await WalletTransaction.distinct("game", { user_id: new mongoose.Types.ObjectId(String(userId)), game: { $nin: ["", null] } });
-  return keys.map((key) => ({ key, name: gameName(key) })).sort((a, b) => a.name.localeCompare(b.name));
+  const played = new Set(keys);
+  return allGames(keys).map(({ key, name }) => ({ key, name, played: played.has(key) }));
 };
 
 /**

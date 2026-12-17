@@ -10,6 +10,7 @@ import trailImage from "@assets/games/aviator/trail.png";
 import { useAviatorSounds } from "@/features/games/aviator/aviator-sounds";
 import { WAITING_SECONDS } from "@/features/games/aviator/use-aviator-feed";
 import { AviatorX2Waiting } from "@/features/games/crash/AviatorX2Waiting";
+import { useStageRoom } from "@/features/games/shared/fit-window";
 import { cn } from "@/lib/utils";
 
 const CLIMB_LIMIT = 1.5;
@@ -65,17 +66,20 @@ export function FlightStage({ stage, multiplier, flying, flewAway, bettingEndsAt
   const { rise, reach } = useFlightPath({ flying, flewAway, waiting });
   const secondsLeft = useSecondsLeft(waiting ? bettingEndsAt : null);
   useAviatorSounds({ flying, flewAway, multiplier });
+  const room = useStageRoom(stageRef);
 
   useEffect(() => {
     const width = stageRef.current?.clientWidth ?? 1000;
     const unit = width * 0.4;
+    // The climb follows the picture's height (which the window may cut), the distance its width.
+    const unitUp = (stageRef.current?.clientHeight ?? (width * 9) / 16) * (16 / 9) * 0.4;
     const duration = waiting ? 0 : 4;
-    gsap.to(trailRef.current, { duration, overwrite: true, height: rise * unit, width: reach * unit });
-    gsap.to(planeRef.current, { duration, overwrite: true, ease: "expoScale(1,2,none)", y: -rise * unit, x: reach * unit });
+    gsap.to(trailRef.current, { duration, overwrite: true, height: rise * unitUp, width: reach * unit });
+    gsap.to(planeRef.current, { duration, overwrite: true, ease: "expoScale(1,2,none)", y: -rise * unitUp, x: reach * unit });
   }, [rise, reach, waiting]);
 
   return (
-    <div ref={stageRef} className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#101112]">
+    <div ref={stageRef} className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#101112]" style={room ? { maxHeight: room } : undefined}>
       <img
         src={sunburst}
         alt=""

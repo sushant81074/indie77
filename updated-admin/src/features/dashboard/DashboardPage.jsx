@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ArrowDownToLine, ArrowUpFromLine, Coins, Table2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -11,33 +11,8 @@ import { DataTable } from "@/shared/data-table";
 import { PageHeader, Panel, StatCard } from "@/shared/page";
 import { Button } from "@/ui/button";
 import { Input } from "@/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/select";
+import { GamePicker } from "@/ui/game-picker";
 import { Skeleton } from "@/ui/skeleton";
-
-// Games the profit report covers (its `gameName` values); `all` adds them all up.
-const REPORT_GAMES = [
-  ["all", "All games"],
-  ["colorGame", "Win Go"],
-  ["k3", "K3"],
-  ["fiveD", "5D"],
-  ["aviator", "Aviator"],
-  ["DragonTiger", "Dragon Tiger"],
-  ["andar-bhar", "Andar Bahar"],
-  ["sevenUpAndDown", "7 Up Down"],
-  ["mines", "Mines"],
-  ["plinko", "Plinko"],
-  ["car_roulette", "Car Roulette"],
-  ["zooRoulette", "Zoo Roulette"],
-  ["rouletteGame", "Roulette"],
-  ["fortuneWheel", "Fortune Wheel"],
-  ["crashGames", "Crash games"],
-  ["cardTables", "Card tables"],
-  ["lines", "Lines"],
-  ["hilo", "Crash Hi-Lo"],
-  ["bankersDeal", "Banker's Deal"],
-  ["goal", "Goal"],
-  ["arcade", "Arcade games"],
-];
 
 const RANGES = [
   [7, "Last 7 days"],
@@ -77,7 +52,7 @@ function MoneyFlow({ title, icon, approved, pending, rejected, to }) {
 }
 
 export default function DashboardPage() {
-  const [game, setGame] = useState(REPORT_GAMES[0][0]);
+  const [game, setGame] = useState("") /* every game */;
   const [range, setRange] = useState({
     from: isoDay(daysAgo(6)),
     to: isoDay(new Date()),
@@ -90,16 +65,19 @@ export default function DashboardPage() {
     select: (res) => res.DashboardData,
     refetchInterval: 30_000,
   });
-  const { data: report = [], isFetching: reportLoading } = useQuery({
+  const { data: profit, isFetching: reportLoading } = useQuery({
     queryKey: ["dashboard", "profit", game, range],
     queryFn: () =>
       dashboardApi.profitLoss({
-        gameName: game,
+        gameName: game || "all",
         startDate: range.from,
         endDate: range.to,
       }),
-    select: (res) => res.data ?? [],
+    // The games to pick from come with the report: every game the platform has.
+    select: (res) => ({ days: res.data ?? [], games: res.games ?? [] }),
+    placeholderData: keepPreviousData,
   });
+  const report = profit?.days ?? [];
 
   const money = counts?.fundRequestData ?? {};
   const bets = counts?.Betting_Data ?? {};
@@ -169,9 +147,9 @@ export default function DashboardPage() {
         <Panel
           title="House profit by day"
           description={
-            game === "all"
-              ? "All games together: bets taken (with platform fees) minus winnings paid, per day (India time)."
-              : "Bets taken (with platform fees) minus winnings paid, per day (India time)."
+            !game
+              ? "All games together: bets taken (less refunds) minus winnings paid, per day (India time)."
+              : "Bets taken (less refunds) minus winnings paid, per day (India time)."
           }
           actions={
             <Button variant="ghost" size="sm" onClick={() => setShowTable((value) => !value)}>
@@ -180,18 +158,7 @@ export default function DashboardPage() {
           }
         >
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <Select value={game} onValueChange={setGame}>
-              <SelectTrigger className="w-44">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {REPORT_GAMES.map(([value, label]) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <GamePicker games={profit?.games} value={game} onChange={setGame} className="w-52" />
             {RANGES.map(([days, label]) => (
               <Button key={days} variant="outline" size="sm" onClick={() => setPreset(days)}>
                 {label}

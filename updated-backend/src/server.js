@@ -21,6 +21,7 @@ const { startBoardEngine } = require("./modules/games/board/board.games");
 const { liveRoom: boardRoom } = require("./modules/games/board/board.live");
 const { TABLE_GAMES } = require("./modules/games/table/table.games");
 const { syncFairOdds } = require("./modules/games/shared/fair-display");
+const { ensureRoundGames } = require("./modules/games/shared/round-setup");
 const { snapshot: dealSnapshot } = require("./modules/games/deal/deal.controller");
 const { KEY: DEAL_KEY, startDealEngine } = require("./modules/games/deal/deal.engine");
 const { resetSlotRtp } = require("./modules/games/arcade/slot-rtp");
@@ -30,6 +31,8 @@ const start = async () => {
   assertProductionReady();
   await connectDatabase(config.mongoUrl);
   console.log("Connected to MongoDB");
+  // A new database gets the round games' rows (they open no rounds without them).
+  await ensureRoundGames().catch((error) => console.error("Round games set-up failed:", error.message));
   // The older round games show their fair odds.
   await syncFairOdds().catch((error) => console.error("Fair odds sync failed:", error.message));
   // Slots run at the standard 93% (once per database: resets any saved RTP that differs).

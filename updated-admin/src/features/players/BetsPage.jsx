@@ -13,12 +13,11 @@ import { DataTable } from "@/shared/data-table";
 import { PageHeader, Panel } from "@/shared/page";
 import { Badge } from "@/ui/badge";
 import { Button } from "@/ui/button";
+import { GamePicker } from "@/ui/game-picker";
 import { Input } from "@/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/ui/tabs";
 
 const PAGE_SIZE = 20;
-const ALL_GAMES = "all";
 const RESULTS = {
   voided: ["Voided", "destructive"],
   in_play: ["In play", "default"],
@@ -34,7 +33,7 @@ export default function BetsPage() {
   const queryClient = useQueryClient();
   const [ref, setRef] = useState("");
   const [player, setPlayer] = useState("");
-  const [game, setGame] = useState(ALL_GAMES);
+  const [game, setGame] = useState("");
   const [status, setStatus] = useState("all");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -45,7 +44,7 @@ export default function BetsPage() {
   const filters = {
     ...(refText ? { ref: refText } : {}),
     ...(playerText ? { player: playerText } : {}),
-    ...(game !== ALL_GAMES ? { game } : {}),
+    ...(game ? { game } : {}),
     ...(status !== "all" ? { status } : {}),
     ...(from ? { from } : {}),
     ...(to ? { to } : {}),
@@ -74,19 +73,7 @@ export default function BetsPage() {
               <Input value={ref} onChange={(e) => setRef(e.target.value)} placeholder="Reference id" className="h-9 pl-9 font-mono text-xs" />
             </div>
             <Input value={player} onChange={(e) => setPlayer(e.target.value)} placeholder="Player mobile or name" className="h-9 w-full sm:w-48" />
-            <Select value={game} onValueChange={setGame}>
-              <SelectTrigger className="h-9 w-full sm:w-44">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL_GAMES}>All games</SelectItem>
-                {games.map((g) => (
-                  <SelectItem key={g.key} value={g.key}>
-                    {g.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <GamePicker games={games} value={game} onChange={setGame} className="w-full sm:w-44" />
             <Tabs value={status} onValueChange={setStatus}>
               <TabsList>
                 <TabsTrigger value="all">All</TabsTrigger>

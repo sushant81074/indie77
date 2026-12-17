@@ -9,8 +9,8 @@
 # Built from this repo: updated-frontend, updated-admin and their Android wrappers. Runs on every push to
 # main that touches them, or from the Actions tab ("Run workflow").
 #
-# NOT SET UP YET: the env block below still has SET_ME values (AWS account, CloudFront). The
-# "Check settings" step stops the run until they are filled in (LAUNCH-PREP.md at the repo root).
+# NOT SET UP YET: the env block below still has SET_ME values (AWS account, CloudFront). The apps
+# are skipped until they are filled in (LAUNCH-PREP.md at the repo root).
 #
 # Needs, in Settings → Secrets and variables → Actions → Secrets:
 #   CLIENT_KEYSTORE_BASE64     the release keystore, base64 (signing-keys/<code>/github-secret-CLIENT_KEYSTORE_BASE64.txt)
@@ -51,7 +51,17 @@ jobs:
     outputs:
       code: ${{ steps.v.outputs.code }}
       name: ${{ steps.v.outputs.name }}
+      ready: ${{ steps.r.outputs.ready }}
     steps:
+      - id: r
+        name: Is the client set up?
+        # While the env block above has SET_ME values there is nowhere to publish to: the apps are
+        # skipped (no failed run, no e-mail) until they are filled in.
+        run: |
+          case "$UPDATE_BUCKET $UPDATE_CDN $CLOUDFRONT_DISTRIBUTION_ID $AWS_ROLE" in
+            *SET_ME*) echo "ready=false" >> "$GITHUB_OUTPUT"; echo "::notice::Apps skipped: the client's AWS isn't set up yet (SET_ME values in .github/workflows/apk.yml, see LAUNCH-PREP.md)";;
+            *) echo "ready=true" >> "$GITHUB_OUTPUT";;
+          esac
       - id: v
         # One version for both apps. versionCode = minutes since 1970, so it always grows
         # (local test builds use the same clock); the name is India time.
@@ -61,6 +71,7 @@ jobs:
 
   build:
     needs: version
+    if: needs.version.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:

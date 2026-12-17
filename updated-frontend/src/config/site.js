@@ -2,7 +2,7 @@ import { LayoutGrid } from "lucide-react";
 import { create } from "zustand";
 
 import { catalogGenres, gameCategories } from "@/config/catalog";
-import { env } from "@/config/env";
+import { early } from "@/config/early";
 
 // What the panel's admins set for this site (GET /common/site, from the admin panel's
 // "Player site" page), loaded at start before the app's modules are, so every list of games
@@ -25,6 +25,14 @@ const remembered = () => {
     return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORE_KEY)) };
   } catch {
     return { ...DEFAULTS };
+  }
+};
+
+const hasRemembered = () => {
+  try {
+    return Boolean(localStorage.getItem(STORE_KEY));
+  } catch {
+    return false;
   }
 };
 
@@ -81,15 +89,17 @@ const store = (site) => {
 };
 
 /**
- * Loads the settings, waiting at most `waitMs` (the remembered copy is used meanwhile). The lobby
- * order applies once, before the app is loaded; the notice and sign-up switch apply when they come.
+ * Loads the settings. The lobby order applies once, before the app is loaded, so a first visit
+ * waits for them, at most `waitMs`. Later visits start at once with the copy from the last one: a
+ * lobby the admin has changed since shows from the next visit; the notice, banners and sign-up
+ * switch apply as soon as the reply comes.
  */
 export function loadSite({ waitMs = 1500 } = {}) {
-  const fetched = fetch(`${env.apiBaseUrl}common/site`, { cache: "no-cache" })
-    .then((res) => res.json())
+  const known = hasRemembered();
+  const fetched = early("common/site")
     .then((body) => {
       if (body?.status && body.data) store({ ...DEFAULTS, ...body.data });
     })
     .catch(() => {});
-  return Promise.race([fetched, new Promise((resolve) => setTimeout(resolve, waitMs))]).then(() => applyLobby(useSite.getState().lobby));
+  return (known ? Promise.resolve() : Promise.race([fetched, new Promise((resolve) => setTimeout(resolve, waitMs))])).then(() => applyLobby(useSite.getState().lobby));
 }

@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, RefreshCw } from "lucide-react";
 
 import { useArcade } from "@/features/games/arcade/shared";
 import { BetConsole, GamePage, ResultPlate, fx, sleep, useFlash } from "@/features/games/art/kit";
+import { rectIn } from "@/features/games/shared/fit-window";
 import { sfx } from "@/features/games/art/sfx";
 import { Cube } from "@/features/games/art/DieCube";
 import { PIPS, SHOW } from "@/features/games/art/die-faces";
@@ -92,14 +93,12 @@ export default function RocketDicePage() {
   // and throws the die out of its mouth; it arcs onto the felt, bounces
   // twice while tumbling, slides a touch and comes to rest showing `n`.
   const throwDie = async (n) => {
-    const box = stage.current?.getBoundingClientRect();
-    const cupBox = cupRef.current?.getBoundingClientRect();
-    if (!box || !cupBox) return;
-    const W = box.width;
-    const H = box.height;
+    if (!stage.current || !cupRef.current) return;
+    const { width: W, height: H } = rectIn(stage.current, stage.current);
+    const cupBox = rectIn(cupRef.current, stage.current);
     // The cup's mouth, in stage coordinates (its rim is the top-left quarter of the tilted cup).
-    const mx = cupBox.left - box.left + cupBox.width * 0.3;
-    const my = cupBox.top - box.top + cupBox.height * 0.2;
+    const mx = cupBox.left + cupBox.width * 0.3;
+    const my = cupBox.top + cupBox.height * 0.2;
     // Sweep the previous die off the felt.
     if (shown) {
       await moveRef.current?.animate([{ opacity: 1 }, { opacity: 0, transform: `${moveRef.current.style.transform} scale(.6)` }], { duration: 220, fill: "forwards" }).finished.catch(() => {});

@@ -5,6 +5,7 @@ import { AppShell } from "@/app/layout/AppShell";
 import { PageLoader } from "@/app/layout/PageLoader";
 import { GuestOnly, RequireAuth } from "@/app/routes/guards";
 import { AuthLayout } from "@/features/auth/AuthLayout";
+import { FitGame } from "@/features/games/shared/FitGame";
 
 const HomePage = lazy(() => import("@/features/home/HomePage"));
 const CasinoListPage = lazy(() => import("@/features/casino/CasinoLists").then((m) => ({ default: m.CasinoListPage })));
@@ -137,6 +138,7 @@ export function AppRouter() {
               </Route>
               {/* Games: signed-in players only. */}
               <Route element={<RequireAuth />}>
+                <Route element={<FitGame />}>
                   <Route path="/lottery/win-go" element={<WinGoPage />} />
                   <Route path="/lottery/k3" element={<K3Page />} />
                   <Route path="/lottery/5D" element={<FiveDPage />} />
@@ -170,6 +172,7 @@ export function AppRouter() {
                   <Route path="/cards/:game" element={<CardGameRoute />} />
                   <Route path="/mini-games/7upsandDown" element={<Navigate to="/tables/sevenupdown" replace />} />
                   <Route path="/mini-games/andar-bahar" element={<AndarBaharPage />} />
+                </Route>
               </Route>
             </Route>
           </Route>

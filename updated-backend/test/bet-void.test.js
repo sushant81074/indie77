@@ -59,7 +59,11 @@ describe("the statement", () => {
     assert.ok(win && stake1 && stake2);
     assert.equal(r.body.totals.debit, 200);
     assert.equal(r.body.totals.credit, won.payout);
-    assert.deepEqual(r.body.games, [{ key: "striker", name: "Striker" }]);
+    // Every game can be picked; the ones this player has played are marked.
+    const { GAMES } = require("../src/modules/games/shared/game-switch");
+    const listed = new Set(r.body.games.map((g) => g.key));
+    assert.deepEqual(GAMES.map((g) => g.key).filter((key) => !listed.has(key)), []);
+    assert.deepEqual(r.body.games.filter((g) => g.played), [{ key: "striker", name: "Striker", played: true }]);
     assert.equal(r.body.rows[0].balance_after, (await wallets(user._id)).main);
   });
 });

@@ -104,4 +104,21 @@ const gameName = (key) => {
   return names.get(key) ?? key;
 };
 
-module.exports = { KINDS, betRef, betTags, newBetId, parseRef, loadBet, claimOpen, gameName };
+/**
+ * Every game on the platform, for any list of games to pick from: `[{ key, name, group }]` by
+ * name. It is built from the game switches, so a new game is in every list at once. `also`:
+ * keys to include that aren't games any more (e.g. older ones a player has entries for).
+ */
+const allGames = (also = []) => {
+  const { GAMES } = require("../modules/games/shared/game-switch");
+  const list = GAMES.map(({ key, name, group }) => ({ key, name, group }));
+  const known = new Set(list.map((g) => g.key));
+  const extra = new Set([...(require("../core/sportsbook").enabled() ? ["sports"] : []), ...also]);
+  for (const key of extra) if (key && !known.has(key)) list.push({ key, name: gameName(key), group: key === "sports" ? "sports" : "other" });
+  // Two games with one name (7 Up 7 Down as cards and as rounds) are told apart by their kind.
+  const count = new Map();
+  for (const g of list) count.set(g.name, (count.get(g.name) ?? 0) + 1);
+  return list.map((g) => (count.get(g.name) > 1 ? { ...g, name: `${g.name} (${g.group})` } : g)).sort((a, b) => a.name.localeCompare(b.name));
+};
+
+module.exports = { KINDS, betRef, betTags, newBetId, parseRef, loadBet, claimOpen, gameName, allGames };

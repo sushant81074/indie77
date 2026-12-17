@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 
 import { useArcade } from "@/features/games/arcade/shared";
 import { Cabinet, GamePage, ResultPlate, TopStrip, sleep, useFlash } from "@/features/games/art/kit";
+import { rectIn } from "@/features/games/shared/fit-window";
 import { sfx } from "@/features/games/art/sfx";
 import { useInstant } from "@/features/games/art/use-instant";
 import { voice } from "@/features/games/art/voice";
@@ -127,12 +128,10 @@ export default function PopcornPage() {
     sfx.pump();
     // Where things are on screen right now: the kettle's mouth, each cup's
     // mouth and the pile.
-    const box = stage.current.getBoundingClientRect();
-    const W = box.width;
-    const H = box.height;
+    const { width: W, height: H } = rectIn(stage.current, stage.current);
     const mouths = cupEls.current.slice(0, cups).map((el) => {
-      const r = el.getBoundingClientRect();
-      return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height * 0.16, w: r.width };
+      const r = rectIn(el, stage.current);
+      return { x: r.left + r.width / 2, y: r.top + r.height * 0.16, w: r.width };
     });
     const pileY = H * 0.9;
     const startX = W * 0.56;

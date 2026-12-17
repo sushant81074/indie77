@@ -57,6 +57,7 @@ function CrashGame({ gameKey }) {
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
       <div
+        data-game-card
         className="min-w-0 space-y-3 rounded-[26px] p-[2px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.85)]"
         style={{ background: `linear-gradient(135deg, ${theme.accent}, rgba(255,255,255,.25) 40%, ${theme.accent} 70%, rgba(0,0,0,.6))` }}
       >

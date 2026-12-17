@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 
 import { brandAssets } from "./scripts/vite-brand-assets.js";
+import { fastStart } from "./scripts/vite-fast-start.js";
 
 // Dev only: API_PROXY=<https://host> sends the API's paths (API_PROXY_PATHS, comma-separated) from this
 // dev server on to that host, accepting its certificate even when it is self-signed. Set
@@ -15,7 +16,7 @@ const proxy = proxyTarget ? Object.fromEntries(proxyPaths.map((p) => [p, { targe
 export default defineConfig({
   server: { proxy },
   // A client's build ships only its own logos and game art (scripts/vite-brand-assets.js).
-  plugins: [react(), brandAssets({ root: import.meta.dirname })],
+  plugins: [react(), brandAssets({ root: import.meta.dirname }), fastStart({ paths: ["common/brand"], entries: ["/src/features/auth/LoginPage.jsx"] })],
   // Relative asset paths, so the build works wherever it is served (e.g. /admin).
   base: "./",
   resolve: {
