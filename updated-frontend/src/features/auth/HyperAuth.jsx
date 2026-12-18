@@ -4,6 +4,7 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { authApi } from "@/api/auth";
 import { useBrand } from "@/config/brand";
+import { useWhatsApp } from "@/config/site";
 import { TargetLink, useRegisterTarget, waLink } from "@/features/auth/FairplayAuth";
 import { sanitizeMobile } from "@/features/auth/schemas";
 import { signIn } from "@/features/auth/session";
@@ -58,7 +59,8 @@ const GREY = "h-11 w-full rounded-xl border-0 bg-sk-btn text-sm font-semibold te
 /** The sign-in form. One field takes the mobile number or the user ID (the account's email), as the reference's one "Email or Username" field. */
 export function HyperLogin({ form, onForgot, requestingReset }) {
   const navigate = useNavigate();
-  const { name, support } = useBrand();
+  const { name } = useBrand();
+  const whatsapp = useWhatsApp();
   const register = useRegisterTarget();
   const [visible, setVisible] = useState(false);
 
@@ -138,7 +140,7 @@ export function HyperLogin({ form, onForgot, requestingReset }) {
       </div>
       <div className="space-y-3">
         <TargetLink
-          target={support?.whatsapp && { href: waLink(support.whatsapp) }}
+          target={whatsapp && { href: waLink(whatsapp) }}
           missing="WhatsApp isn't set up for this site yet."
           className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground shadow-card hover:brightness-110"
         >

@@ -11,7 +11,7 @@ import { useShell } from "@/app/layout/use-shell";
 import { useBrand } from "@/config/brand";
 import { gameCategories } from "@/config/catalog";
 import { exchangeTitle, sidebarSports } from "@/config/exchange-nav";
-import { useSignupOpen } from "@/config/site";
+import { useSignupOpen, useWhatsApp } from "@/config/site";
 import { waLink } from "@/features/auth/FairplayAuth";
 import { GameMusic } from "@/features/games/music/GameMusic";
 import { NativeBack } from "@/features/games/shared/NativeBack";
@@ -116,7 +116,8 @@ const Label = ({ children, folded }) => (folded ? <hr className="mx-auto my-2 h-
 function RailMenu({ folded, onNavigate, onRules }) {
   const { pathname, search } = useLocation();
   const isAuthenticated = useIsAuthenticated();
-  const { name, support } = useBrand();
+  const { name } = useBrand();
+  const whatsapp = useWhatsApp();
   const { fixtures } = useLobby(isAuthenticated);
   const counts = useSportCounts(fixtures);
   const live = useSportCounts(fixtures, true);
@@ -188,7 +189,7 @@ function RailMenu({ folded, onNavigate, onRules }) {
         )}
         <Label folded={folded}>Inside {name}</Label>
         <Row {...common} onClick={onRules} icon={<ScrollText />} label="Rules" />
-        <Row {...common} icon={<Headset />} label="Live Support" href={support?.whatsapp ? waLink(support.whatsapp) : undefined} onClick={() => notifyInfo(NO_SUPPORT)} />
+        <Row {...common} icon={<Headset />} label="Live Support" href={whatsapp ? waLink(whatsapp) : undefined} onClick={() => notifyInfo(NO_SUPPORT)} />
       </>
     );
   }
@@ -317,7 +318,7 @@ function HyperHeader({ onOpenNav }) {
 
 /** Phones: the floating bar of two pills at the foot (the areas; then promotions, support, search and the menu). */
 function PhoneBar({ onOpenNav }) {
-  const { support } = useBrand();
+  const whatsapp = useWhatsApp();
   const isAuthenticated = useIsAuthenticated();
   const icon = "flex size-10 items-center justify-center rounded-full text-sk-panel-fg hover:bg-sk-btn";
   // It floats 8px above the edge: the bet slips sit above it (--phone-bar).
@@ -332,8 +333,8 @@ function PhoneBar({ onOpenNav }) {
         <Link to={guestTo("/promotion", isAuthenticated)} aria-label="Promotions" className={icon}>
           <Flame className="size-5" />
         </Link>
-        {support?.whatsapp ? (
-          <a href={waLink(support.whatsapp)} target="_blank" rel="noreferrer" aria-label="Live support" className={icon}>
+        {whatsapp ? (
+          <a href={waLink(whatsapp)} target="_blank" rel="noreferrer" aria-label="Live support" className={icon}>
             <Headset className="size-5" />
           </a>
         ) : (

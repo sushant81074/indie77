@@ -1,6 +1,7 @@
 import { LayoutGrid } from "lucide-react";
 import { create } from "zustand";
 
+import { useBrand } from "@/config/brand";
 import { catalogGenres, gameCategories } from "@/config/catalog";
 import { early } from "@/config/early";
 
@@ -37,6 +38,17 @@ const hasRemembered = () => {
 };
 
 export const useSite = create(() => remembered());
+
+/**
+ * The site's WhatsApp: the number the admin set (Player site → Player accounts → WhatsApp for IDs
+ * and help), else the brand's support WhatsApp (super admin → client → Brand), else null. Every
+ * WhatsApp button (get an ID, help, live support, Register when sign-up is closed) uses this.
+ */
+export const useWhatsApp = () => {
+  const own = useSite((site) => site.help_whatsapp);
+  const support = useBrand((brand) => brand.support?.whatsapp);
+  return own || support || null;
+};
 
 /** Whether players may sign up themselves (re-renders when it changes). */
 export const useSignupOpen = () => useSite((site) => Boolean(site.signup_open));

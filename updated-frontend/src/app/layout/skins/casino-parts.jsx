@@ -12,6 +12,7 @@ import { usePhoneBar } from "@/app/layout/skins/phone-bar";
 import { hrefOf, isOpen } from "@/app/layout/skins/skin-links";
 import { useShell } from "@/app/layout/use-shell";
 import { useBrand } from "@/config/brand";
+import { useWhatsApp } from "@/config/site";
 import { exchangeTitle } from "@/config/exchange-nav";
 import { TargetLink, useRegisterTarget, waLink } from "@/features/auth/FairplayAuth";
 import { sanitizeMobile } from "@/features/auth/schemas";
@@ -184,9 +185,9 @@ export function MenuLink({ link, className, activeClass, iconClass, children, on
   );
 }
 
-/** The live support link (the brand's WhatsApp, or a note that it isn't set up). */
+/** The live support link (the site's WhatsApp, or a note that it isn't set up). */
 export function SupportLink({ className, children, onNavigate }) {
-  const whatsapp = useBrand((brand) => brand.support?.whatsapp);
+  const whatsapp = useWhatsApp();
   if (whatsapp)
     return (
       <a href={waLink(whatsapp)} target="_blank" rel="noreferrer" onClick={onNavigate} className={className}>

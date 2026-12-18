@@ -1,8 +1,7 @@
 import { MessageCircle } from "lucide-react";
 
-import { useBrand } from "@/config/brand";
 import { brand } from "@/config/catalog";
-import { useSite } from "@/config/site";
+import { useWhatsApp } from "@/config/site";
 import { waLink } from "@/features/auth/FairplayAuth";
 import { cn } from "@/lib/utils";
 
@@ -13,9 +12,7 @@ import { cn } from "@/lib/utils";
 
 /** WhatsApp fallback box; `mobile` is put in the ready-made message. `help`: for login, not a new ID. */
 export function WhatsAppHelp({ title, text, mobile, help = false, className }) {
-  const own = useSite((site) => site.help_whatsapp);
-  const support = useBrand((b) => b.support?.whatsapp);
-  const whatsapp = own || support;
+  const whatsapp = useWhatsApp();
   if (!whatsapp) return null;
   const ask = help ? `Hi, I need help logging in to ${brand.name}.` : `Hi, I'd like a ${brand.name} ID.`;
   const message = `${ask}${mobile ? ` My mobile number is ${mobile}.` : ""}`;
@@ -36,3 +33,26 @@ export function WhatsAppHelp({ title, text, mobile, help = false, className }) {
   );
 }
 
+
+/**
+ * "Get your ready-made ID from WhatsApp" and a green Whatsapp Now button, on the login and register
+ * screens of every layout (the admin's number, else the brand's). Nothing when neither is set.
+ */
+export function WhatsAppNow({ className, rounded = "rounded-lg" }) {
+  const whatsapp = useWhatsApp();
+  if (!whatsapp) return null;
+  return (
+    <div className={cn("mt-5", className)}>
+      <p className="text-center text-sm text-muted-foreground">Get your ready-made ID from WhatsApp</p>
+      <a
+        href={waLink(whatsapp, `Hi, I'd like a ${brand.name} ID.`)}
+        target="_blank"
+        rel="noreferrer"
+        className={cn("mt-2 flex h-11 w-full items-center justify-center gap-2 bg-[#25d366] text-sm font-bold uppercase text-white transition-[filter] hover:brightness-110", rounded)}
+      >
+        <MessageCircle className="size-5" />
+        Whatsapp Now
+      </a>
+    </div>
+  );
+}

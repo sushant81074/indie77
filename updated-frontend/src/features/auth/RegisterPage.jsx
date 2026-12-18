@@ -10,7 +10,7 @@ import { AuthHeader } from "@/features/auth/AuthLayout";
 import { PasswordInput } from "@/features/auth/PasswordInput";
 import { codeSchema, phoneSignupSchema, sanitizeMobile } from "@/features/auth/schemas";
 import { usePhoneSignup } from "@/features/auth/phone-signup";
-import { WhatsAppHelp } from "@/features/auth/WhatsAppHelp";
+import { WhatsAppHelp, WhatsAppNow } from "@/features/auth/WhatsAppHelp";
 import { Button } from "@/ui/button";
 import { Checkbox } from "@/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/ui/form";
@@ -33,6 +33,7 @@ function SignupClosed() {
       <Button asChild size="lg" className="mt-6 w-full">
         <Link to="/login">Go to log in</Link>
       </Button>
+      <WhatsAppNow className="mt-6" />
     </>
   );
 }
@@ -159,6 +160,7 @@ function SignupForm() {
           mobile={form.getValues("mobile")}
         />
       )}
+      {!signup.sendFailed && <WhatsAppNow className="mt-6" />}
       <p className="mt-8 text-center text-sm text-muted-foreground">
         Already have an account?{" "}
         <Link to="/login" className="font-semibold text-primary hover:underline">

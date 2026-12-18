@@ -5,9 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
 
 import { authApi } from "@/api/auth";
-import { useBrand, useExchange, useSkin } from "@/config/brand";
+import { useExchange, useSkin } from "@/config/brand";
 import { brand } from "@/config/catalog";
-import { usePhoneVerify, useSignupOpen, useSite } from "@/config/site";
+import { usePhoneVerify, useSignupOpen, useSite, useWhatsApp } from "@/config/site";
 import { AuthHeader } from "@/features/auth/AuthLayout";
 import { SocialRow, TargetLink, useRegisterTarget, waLink } from "@/features/auth/FairplayAuth";
 import { HyperLogin } from "@/features/auth/HyperAuth";
@@ -17,7 +17,7 @@ import { isCasinoSkin } from "@/config/casino-skins";
 import { InputAddon, PasswordInput } from "@/features/auth/PasswordInput";
 import { loginSchema, mobileSchema, sanitizeMobile } from "@/features/auth/schemas";
 import { codeNotSent } from "@/features/auth/code-errors";
-import { WhatsAppHelp } from "@/features/auth/WhatsAppHelp";
+import { WhatsAppHelp, WhatsAppNow } from "@/features/auth/WhatsAppHelp";
 import { signIn } from "@/features/auth/session";
 import { notifySuccess } from "@/lib/notify";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,6 @@ function StandardLogin() {
   const [by, setBy] = useState("mobile");
   const [mode, setMode] = useState("password");
   const byEmailTab = skin === "fairplay" && by === "email";
-  const whatsapp = useBrand((b) => b.support?.whatsapp);
   const signupOpen = useSignupOpen();
   const [requestingReset, setRequestingReset] = useState(false);
   const form = useForm({
@@ -208,12 +207,8 @@ function StandardLogin() {
         </form>
       </Form>
       )}
-      {skin === "fairplay" && whatsapp && (
-        <a href={`https://wa.me/${String(whatsapp).replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="mt-3 flex h-11 items-center justify-center gap-2 rounded-[30px] bg-[#25d366] text-sm font-bold uppercase text-white hover:brightness-110">
-          <MessageCircle className="size-5" />
-          Get your ID on WhatsApp
-        </a>
-      )}
+      {/* The OTP tab already offers WhatsApp when codes can't be sent. */}
+      {!(onex && mode === "otp") && <WhatsAppNow className={ex ? "mt-4" : "mt-5"} rounded={ex ? "rounded" : "rounded-lg"} />}
       {!onex && (
         <div className={cn("text-center", ex ? "mt-3" : "mt-5")}>
           <CodeLoginLink />
@@ -330,7 +325,7 @@ const FP_INPUT = "h-12 min-w-0 flex-1 rounded-none border-0 bg-[#e8f0fe] px-1.5 
 
 function FairplayLogin({ form, by, setBy, onSubmit, onForgot, requestingReset }) {
   const [visible, setVisible] = useState(false);
-  const whatsapp = useBrand((b) => b.support?.whatsapp);
+  const whatsapp = useWhatsApp();
   const register = useRegisterTarget();
   const byEmail = by === "email";
 

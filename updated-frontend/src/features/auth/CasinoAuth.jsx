@@ -19,6 +19,7 @@ import { notifySuccess } from "@/lib/notify";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "@/ui/logo-mark";
 import { CodeLoginLink } from "@/features/auth/CodeLoginPage";
+import { WhatsAppNow } from "@/features/auth/WhatsAppHelp";
 
 // The casino layouts' sign-in and register screens, each after its reference site (notes 10 Dec):
 //   jackofalltrades  a dialog: brand art on the left, "Sign Up | Log In" tabs, pill fields and buttons;
@@ -469,6 +470,7 @@ export function CasinoLogin() {
           </Submit>
         </div>
       </form>
+      <WhatsAppNow rounded={look.whatsapp ?? "rounded"} />
       {skin === "jetsetspn" ? (
         <>
           <Or />
@@ -579,6 +581,7 @@ export function CasinoRegister() {
           )}
         </form>
       )}
+      <WhatsAppNow rounded={look.whatsapp ?? "rounded"} />
       {skin === "jetsetspn" ? (
         <>
           <Or />

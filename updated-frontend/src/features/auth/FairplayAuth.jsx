@@ -4,7 +4,7 @@ import { Link, Outlet } from "react-router-dom";
 
 import stadium from "@/assets/auth/fairplay-stadium.svg";
 import { holdMode, useBrand } from "@/config/brand";
-import { useSignupOpen } from "@/config/site";
+import { useSignupOpen, useWhatsApp } from "@/config/site";
 import { RulesDialog } from "@/features/sports/RulesDialog";
 import { notifyInfo } from "@/lib/notify";
 import { cn } from "@/lib/utils";
@@ -20,13 +20,13 @@ import { LogoMark } from "@/ui/logo-mark";
 export const waLink = (number, text) => `https://wa.me/${String(number).replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 /**
- * Where "Register" goes: the sign-up page when sign-up is open, else the brand's WhatsApp, else
+ * Where "Register" goes: the sign-up page when sign-up is open, else the site's WhatsApp, else
  * the sign-up page all the same (it says sign-up is closed and how to get an account), so every
  * panel has its Register button, as its reference does.
  */
 export function useRegisterTarget() {
   const signupOpen = useSignupOpen();
-  const whatsapp = useBrand((brand) => brand.support?.whatsapp);
+  const whatsapp = useWhatsApp();
   if (!signupOpen && whatsapp) return { href: waLink(whatsapp) };
   return { to: "/register" };
 }
